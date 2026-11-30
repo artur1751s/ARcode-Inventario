@@ -5,10 +5,10 @@ import { dirname, resolve } from "node:path";
 
 const projectDir = dirname(fileURLToPath(import.meta.url));
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   root: projectDir,
   plugins: [react()],
-  base: "/app/",
+  base: command === "serve" ? "/" : "/app/",
   publicDir: false,
   build: {
     outDir: resolve(projectDir, "../src/main/resources/static/app"),
@@ -26,4 +26,4 @@ export default defineConfig({
       "/img": "http://localhost:8080"
     }
   }
-});
+}));
