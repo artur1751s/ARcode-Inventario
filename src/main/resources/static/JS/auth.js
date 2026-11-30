@@ -5,6 +5,20 @@ console.log("auth.js cargado✅");
 const login = document.getElementById("login");
 const register = document.getElementById("register");
 
+//Avisos que llegan en la direccion despues de registrarse
+const avisos = {
+  registrado: ["Cuenta creada, ya puedes iniciar sesión", "exito"],
+  duplicado: ["Ese correo ya está registrado", "error"],
+  invalido: ["Revisa el correo y la contraseña (mínimo 8 caracteres)", "error"]
+};
+
+const aviso = avisos[window.location.search.slice(1)];
+
+if (aviso) {
+  history.replaceState({}, "", window.location.pathname);
+  mostrarAlerta(...aviso);
+}
+
 //Funcion para ver/ocultar la contraseña
 const botonesPassword = document.querySelectorAll('.btn-ver-password');
 

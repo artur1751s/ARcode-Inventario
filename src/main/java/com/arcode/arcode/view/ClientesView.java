@@ -44,12 +44,23 @@ public class ClientesView {
     }
 
     @PostMapping("/clientes/save")
-    public String save(@ModelAttribute Clientes clientes, RedirectAttributes ra) {
+    public String save(@ModelAttribute Clientes clientes) {
+        // El registro siempre crea una cuenta nueva, nunca modifica una existente
+        clientes.setId_cliente(null);
+
+        if (clientes.getCorreo() == null || clientes.getCorreo().isBlank()
+                || clientes.getContrasena() == null || clientes.getContrasena().length() < 8) {
+            return "redirect:/clientes/register?invalido";
+        }
+
+        if (clientesRepository.existsByCorreo(clientes.getCorreo())) {
+            return "redirect:/clientes/register?duplicado";
+        }
+
         clientes.setEstado("ACTIVO");
         clientes.setContrasena(Contrasenas.cifrar(clientes.getContrasena()));
         clientesRepository.save(clientes);
-        ra.addAttribute("message", "Cliente creado con exito");
-        return "redirect:/main";
+        return "redirect:/clientes/login?registrado";
     }
 
     @PostMapping("/clientes/delete/{id}")

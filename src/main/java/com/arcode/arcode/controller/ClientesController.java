@@ -82,6 +82,14 @@ public class ClientesController {
 
     @PutMapping("/{id}")
     public Clientes update(@PathVariable Long id, @RequestBody Clientes clientes) {
+        boolean correoEnUso = clientesRepository.findByCorreo(clientes.getCorreo())
+                .map(otro -> !otro.getId_cliente().equals(id))
+                .orElse(false);
+
+        if (correoEnUso) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "El correo ya está registrado");
+        }
+
         return clientesRepository.findById(id).map(cliente -> {
             cliente.setNombre(clientes.getNombre());
             cliente.setIdentificacion(clientes.getIdentificacion());
