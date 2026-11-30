@@ -12,6 +12,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.arcode.arcode.model.Clientes;
 import com.arcode.arcode.repository.ClientesRepository;
+import com.arcode.arcode.security.Contrasenas;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -45,16 +46,10 @@ public class ClientesView {
     @PostMapping("/clientes/save")
     public String save(@ModelAttribute Clientes clientes, RedirectAttributes ra) {
         clientes.setEstado("ACTIVO");
+        clientes.setContrasena(Contrasenas.cifrar(clientes.getContrasena()));
         clientesRepository.save(clientes);
         ra.addAttribute("message", "Cliente creado con exito");
         return "redirect:/main";
-    }
-
-    @GetMapping("/main/clientes/update/{id}")
-    public String update(@PathVariable Long id, Model model) {
-        Clientes clientes = clientesRepository.findById(id).orElse(null);
-        model.addAttribute("clientes", clientes);
-        return "auth/register";
     }
 
     @PostMapping("/clientes/delete/{id}")

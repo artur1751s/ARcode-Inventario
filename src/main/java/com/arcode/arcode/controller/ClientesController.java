@@ -20,6 +20,7 @@ import com.arcode.arcode.DTO.LoginDTO;
 import com.arcode.arcode.model.Clientes;
 import com.arcode.arcode.repository.ClientesRepository;
 import com.arcode.arcode.security.AuthInterceptor;
+import com.arcode.arcode.security.Contrasenas;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
@@ -54,7 +55,7 @@ public class ClientesController {
     Clientes clienteEncontrado = cliente.get();
 
     // Verificar que la contraseña sea correcta
-    if (!clienteEncontrado.getContrasena().equals(datos.getContrasena())) {
+    if (!Contrasenas.coincide(datos.getContrasena(), clienteEncontrado.getContrasena())) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body("Error en la autenticación");
     }
@@ -63,6 +64,12 @@ public class ClientesController {
     if (!"ACTIVO".equals(clienteEncontrado.getEstado())) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN)
                 .body("El usuario se encuentra suspendido");
+    }
+
+    // Las contraseñas antiguas en texto plano se cifran al primer ingreso
+    if (!Contrasenas.estaCifrada(clienteEncontrado.getContrasena())) {
+        clienteEncontrado.setContrasena(Contrasenas.cifrar(datos.getContrasena()));
+        clientesRepository.save(clienteEncontrado);
     }
 
     // Si todas las validaciones son correctas, se inicia la sesion con un id nuevo
