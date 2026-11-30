@@ -6,7 +6,7 @@ export default function SearchField({ value, onChange, label, id }) {
         <circle cx="10" cy="10" r="7" />
         <path d="m21 21-6-6" />
       </svg>
-      <input className="search-input" id={id} value={value} onChange={event => onChange(event.target.value)} />
+      <input className="search-input" id={id} placeholder="" value={value} onChange={event => onChange(event.target.value)} />
       <label htmlFor={id}>{label}</label>
     </div>
   );
