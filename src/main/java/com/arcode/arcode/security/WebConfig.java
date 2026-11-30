@@ -15,7 +15,7 @@ public class WebConfig implements WebMvcConfigurer {
         this.clientesRepository = clientesRepository;
     }
 
-    // Todo requiere sesion, excepto lo que se excluye aqui
+    // Las rutas de negocio siguen protegidas; la app y sus recursos estáticos pueden cargarse.
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new AuthInterceptor(clientesRepository))
@@ -23,7 +23,7 @@ public class WebConfig implements WebMvcConfigurer {
                 .excludePathPatterns(
                         "/clientes/login", "/clientes/register", "/clientes/save", "/clientes/logout",
                         "/api/clientes/login",
-                        "/CSS/**", "/JS/**", "/img/**", "/favicon.ico", "/error");
+                        "/CSS/**", "/JS/**", "/img/**", "/app/**", "/favicon.ico", "/error");
     }
 
     @Override
