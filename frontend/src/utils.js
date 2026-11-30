@@ -1,5 +1,5 @@
-export const moneda = valor => new Intl.NumberFormat("es-CO", {
-  style: "currency", currency: "COP", maximumFractionDigits: 0
+export const moneda = valor => "$" + new Intl.NumberFormat("en-US", {
+  maximumFractionDigits: 0
 }).format(Number(valor) || 0);
 
 export const numero = valor => new Intl.NumberFormat("es-CO").format(Number(valor) || 0);
