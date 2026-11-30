@@ -32,7 +32,9 @@ export default function Clientes() {
   }
 
   function updateField(event) {
-    setForm(current => ({ ...current, [event.target.name]: event.target.value }));
+    const { name, value } = event.target;
+    const nextValue = ["identificacion", "telefono"].includes(name) ? value.replace(/[^0-9]/g, "") : value;
+    setForm(current => ({ ...current, [name]: nextValue }));
   }
 
   async function save(event) {
