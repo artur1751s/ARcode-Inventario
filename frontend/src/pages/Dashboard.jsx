@@ -43,10 +43,12 @@ export default function Dashboard({ navigate }) {
 
   useEffect(() => { load(); }, []);
 
-  const bodegas = useMemo(() => new Map(data.bodegas.map(item => [Number(item.id_bodega), item.nombre])), [data.bodegas]);
-  const clientes = useMemo(() => new Map(data.clientes.map(item => [Number(item.id_cliente), item.nombre])), [data.clientes]);
+  const bodegas = useMemo(() => new Map(data.bodegas.map(item => [Number(item.id_bodega), String(item.nombre || "Sin nombre").trim() || "Sin nombre"])), [data.bodegas]);
+  const clientes = useMemo(() => new Map(data.clientes.map(item => [Number(item.id_cliente), String(item.nombre || "Sin nombre").trim() || "Sin nombre"])), [data.clientes]);
   const productos = useMemo(() => data.productos.map(p => ({
     ...p,
+    nombre: String(p.nombre || "Sin nombre").trim() || "Sin nombre",
+    categoria: String(p.categoria || "Sin categoría").trim() || "Sin categoría",
     bodega: bodegas.get(Number(p.id_bodega)) || "Sin bodega",
     stock: Number(p.stock) || 0,
     precio: Number(p.precio) || 0,
@@ -56,7 +58,7 @@ export default function Dashboard({ navigate }) {
   const pedidos = useMemo(() => [...data.pedidos].sort((a, b) =>
     String(b.fecha || "").localeCompare(String(a.fecha || "")) ||
     Number(b.id_pedido) - Number(a.id_pedido)
-  ).map(p => ({ ...p, cliente: clientes.get(Number(p.id_cliente)) || "Cliente no encontrado", tipo: tipoEstado(p.estado_pedido) })), [data.pedidos, clientes]);
+  ).map(p => ({ ...p, cliente: clientes.get(Number(p.id_cliente)) || "Cliente no encontrado", estado_pedido: String(p.estado_pedido || "Sin estado").trim(), fecha: p.fecha || "Sin fecha", tipo: tipoEstado(p.estado_pedido) })), [data.pedidos, clientes]);
 
   const pendientes = pedidos.filter(p => p.tipo !== "entregado" && p.tipo !== "cancelado");
   const stockBajo = productos.filter(p => p.stock <= minimoStock).sort((a, b) => a.stock - b.stock);
