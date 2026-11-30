@@ -106,6 +106,7 @@ async function actualizarProveedor(form) {
         console.log("Proveedor actualizado:", proveedorActualizado);
         cerrarModal();
         alert("Proveedor actualizado correctamente");
+        location.reload()
     } catch (error) {
         console.error("Error al actualizar proveedor:", error);
         alert("No se pudo actualizar el proveedor");

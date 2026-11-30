@@ -107,6 +107,7 @@ async function actualizarInventario(form) {
         console.log("Producto actualizado:", productoActualizado);
         cerrarModal();
         alert("Producto actualizado correctamente");
+        location.reload()
     } catch (error) {
         console.error("Error al actualizar producto:", error);
         alert("No se pudo actualizar el producto");

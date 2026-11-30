@@ -88,7 +88,9 @@
                             </span>
                         </td>
                         <td th:text="${pedido.fecha}"></td>
-                        <td th:text="${pedido.estado_pedido}"></td>
+                        <td th:text="${pedido.estado_pedido}"
+                            th:style="${pedido.estado_pedido == 'ENTREGADO'} ? 'color: green;' : (${pedido.estado_pedido == 'PENDIENTE'} ? 'color: #F5D922;' : 'color: #ED6A5E;')">
+                        </td>
                         <td>
                             <div class="actions">
                                 <button
