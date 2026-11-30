@@ -206,7 +206,36 @@ aside footer button {
   cursor: pointer;
 }
 
+aside footer #logout {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-right: 12px;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c2362b;
+  background-color: transparent;
+  border: 1.5px solid var(--terciary);
+  border-radius: 10px;
+  transition: background-color .3s ease, color .3s ease;
+}
+
+body.dark aside footer #logout {
+  color: var(--terciary);
+}
+
+aside footer #logout:hover,
+body.dark aside footer #logout:hover {
+  color: var(--text-light);
+  background-color: var(--terciary);
+}
+
 aside footer button:nth-child(2) {
+  flex-shrink: 0;
   padding: 10px;
   background-color: var(--secundary);
   border-color: var(--border-light);
