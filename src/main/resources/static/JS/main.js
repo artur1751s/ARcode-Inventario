@@ -73,9 +73,32 @@ function cargarSeccion(url, CambiarUrl = true) {
     .then(html => {
         const ruta = url.split("/").pop();
         main.innerHTML = html;
-        history.pushState({}, "", "/main/" + ruta);
+
+        // Solo se agrega al historial cuando la direccion cambia
+        if (CambiarUrl) {
+            const actual = window.location.pathname;
+            const metodo = actual === "/main" || actual === "/main/" + ruta ? "replaceState" : "pushState";
+            history[metodo]({}, "", "/main/" + ruta);
+        }
     });
 }
+
+//Los botones atras y adelante del navegador cargan la seccion correspondiente
+window.addEventListener('popstate', () => {
+    const ultima = window.location.pathname.split("/").pop();
+    const ruta = ultima === "main" ? "dashboard" : ultima;
+
+    cargarSeccion("/main/module/" + ruta, false);
+
+    document.querySelectorAll("aside nav button").forEach(button => {
+        const activa = button.dataset.url.endsWith("/" + ruta);
+        button.classList.toggle("selected", activa);
+
+        if (activa) {
+            moverSelector(button.offsetTop);
+        }
+    });
+});
 
 //Funcion para mover el selector del menu lateral
 function moverSelector(btn) {
