@@ -131,7 +131,7 @@ export default function Dashboard({ navigate }) {
       </section>
       <h2>Estado del inventario</h2>
       <section>
-        <div className="search"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m21 21-6-6"/></svg><input className="search-input" id="search-dashboard" value={search} onChange={e => setSearch(e.target.value)} /><label htmlFor="search-dashboard">Buscar en el resumen</label></div>
+        <div className="search"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m21 21-6-6"/></svg><input className="search-input" id="search-dashboard" placeholder="" value={search} onChange={e => setSearch(e.target.value)} /><label htmlFor="search-dashboard">Buscar en el resumen</label></div>
         <div className="table-container"><table><caption>Resumen de productos de inventario</caption><thead><tr><th>PRODUCTO</th><th>CATEGORIA</th><th>STOCK</th><th>PRECIO</th><th>VALOR TOTAL</th></tr></thead>
           <tbody>{filtered.map(p => <tr key={p.id_producto}><td>{p.nombre}</td><td>{p.categoria}</td><td className={p.stock <= minimoStock ? "state-disable" : ""}>{p.stock}</td><td>{moneda(p.precio)}</td><td>{moneda(p.valorTotal)}</td></tr>)}
           {!filtered.length && <tr><td colSpan="5">Aún no hay productos registrados.</td></tr>}</tbody></table></div>
