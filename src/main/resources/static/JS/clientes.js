@@ -76,6 +76,7 @@ async function actualizarCliente(form) {
         console.log("Cliente actualizado:", clienteActualizado);
         cerrarModal();
         alert("Cliente actualizado correctamente");
+        location.reload()
     } catch (error) {
         console.error("Error al actualizar cliente:", error);
         alert("No se pudo actualizar el cliente");
