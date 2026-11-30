@@ -1,6 +1,7 @@
 package com.arcode.arcode.view;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,6 +12,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.arcode.arcode.model.Clientes;
 import com.arcode.arcode.repository.ClientesRepository;
+
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class ClientesView {
@@ -30,7 +33,13 @@ public class ClientesView {
 
     @GetMapping("/clientes/login")
     public String main() {
-        return "/auth/login";
+        return "auth/login";
+    }
+
+    @PostMapping("/clientes/logout")
+    public ResponseEntity<Void> logout(HttpSession sesion) {
+        sesion.invalidate();
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/clientes/save")
