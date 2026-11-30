@@ -1,109 +1,189 @@
-<h1>Panel de control</h1>
-        
-<section class="cards">
-    <article class="card">
-        <h2>Valor total del inventario</h3>
-        <p>$125,000</p>
-    </article>
+<div id="module-dashboard" xmlns:th="http://www.thymeleaf.org">
+    <section class="section-header">
+        <h1>Panel de control</h1>
+    </section>
 
-    <article class="card">
-        <h2>Productos en stock</h2>
-        <p>3.500</p>
-    </article>
+    <section class="cards" aria-label="Indicadores principales">
+        <article class="card">
+            <h2>Valor total del inventario</h2>
+            <p class="card-value" th:text="'$'+${#numbers.formatDecimal(valorInventario, 1, 'POINT', 0, 'COMMA')}"></p>
+            <p class="card-detail" th:text="|${#lists.size(productos)} productos registrados|"></p>
+        </article>
 
-    <article class="card">
-        <h2>Pedidos pendientes</h3>
-        <p>150</p>
-    </article>
-</section>
+        <article class="card">
+            <h2>Productos en stock</h2>
+            <p class="card-value" th:text="${#numbers.formatInteger(unidades, 1, 'POINT')}"></p>
+            <p class="card-detail">unidades disponibles</p>
+        </article>
 
-<h2>Acciones rápidas</h2>
+        <article class="card">
+            <h2>Pedidos pendientes</h2>
+            <p class="card-value" th:text="${#lists.size(pendientes)}"></p>
+            <p class="card-detail" th:text="|de ${totalPedidos} pedidos en total|"></p>
+        </article>
 
-<div class="section-buttons">
-    <button>Agregar Producto</button>
-    <button>Realizar Pedido</button>
-    <button>Cancelar Pedido</button>
-</div>
+        <article class="card" th:classappend="${!stockBajo.isEmpty()} ? 'card-alert'">
+            <h2>Productos con stock bajo</h2>
+            <p class="card-value" th:text="${#lists.size(stockBajo)}"></p>
+            <p class="card-detail" th:text="|con ${stockMinimo} unidades o menos|"></p>
+        </article>
+    </section>
 
-<h2>Estado del inventario</h2>
-<section>
-    <div class="table-container">
-        <table>
-            <caption>Resumen de productos de inventario</caption>
-            <thead>
-                <tr>
-                    <th>PRODUCTO</th>
-                    <th>CATEGORIA</th>
-                    <th>STOCK</th>
-                    <th>PRECIO</th>
-                    <th>VALOR TOTAL</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Café Premium 500g</td>
-                    <td>Producto Terminado</td>
-                    <td>15</td>
-                    <td>28.000</td>
-                    <td>420.000</td>
-                </tr>
-                <tr>
-                    <td>Café Verde</td>
-                    <td>Materia Prima</td>
-                    <td>40</td>
-                    <td>18.000</td>
-                    <td>720.000</td>
-                </tr>
-                <tr>
-                    <td>Bolsa de Café 1kg</td>
-                    <td>Presentación Comercial</td>
-                    <td>20</td>
-                    <td>42.000</td>
-                    <td>840.000</td>
-                </tr>
-                <tr>
-                    <td>Café en Cereza</td>
-                    <td>Materia Prima</td>
-                    <td>60</td>
-                    <td>7.500</td>
-                    <td>450.000</td>
-                </tr>
-                <tr>
-                    <td>Café Gourmet</td>
-                    <td>Producto Terminado</td>
-                    <td>10</td>
-                    <td>35.000</td>
-                    <td>350.000</td>
-                </tr>
-                <tr>
-                    <td>Frasco de Café Instantáneo</td>
-                    <td>Presentación Comercial</td>
-                    <td>25</td>
-                    <td>19.000</td>
-                    <td>475.000</td>
-                </tr>
-                <tr>
-                    <td>Café Molido</td>
-                    <td>Materia Prima</td>
-                    <td>30</td>
-                    <td>16.000</td>
-                    <td>480.000</td>
-                </tr>
-                <tr>
-                    <td>Caja de Cápsulas</td>
-                    <td>Presentación Comercial</td>
-                    <td>18</td>
-                    <td>32.000</td>
-                    <td>576.000</td>
-                </tr>
-                <tr>
-                    <td>Café Orgánico</td>
-                    <td>Producto Terminado</td>
-                    <td>12</td>
-                    <td>30.000</td>
-                    <td>360.000</td>
-                </tr>
-            </tbody>
-        </table>
+    <p class="summary-line">
+        <span th:text="|Clientes activos: ${clientesActivos}|"></span>
+        <span th:text="|Proveedores activos: ${proveedoresActivos}|"></span>
+    </p>
+
+    <h2>Acciones rápidas</h2>
+    <div class="section-buttons">
+        <button type="button" data-accion="producto">Agregar Producto</button>
+        <button type="button" data-accion="pedido">Realizar Pedido</button>
+        <button type="button" data-accion="cancelar">Cancelar Pedido</button>
     </div>
-</section>
+
+    <section class="panels">
+        <article class="panel">
+            <h3>Valor del inventario por categoría</h3>
+            <p class="empty" th:if="${porCategoria.isEmpty()}">Aún no hay productos.</p>
+            <ul class="bars">
+                <li th:each="barra : ${porCategoria}">
+                    <div class="bar-info">
+                        <span th:text="${barra.etiqueta()}"></span>
+                        <strong th:text="'$'+${#numbers.formatDecimal(barra.valor(), 1, 'POINT', 0, 'COMMA')}"></strong>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" th:style="|width: ${barra.porcentaje()}%|"></div></div>
+                </li>
+            </ul>
+        </article>
+
+        <article class="panel">
+            <h3>Valor del inventario por bodega</h3>
+            <p class="empty" th:if="${porBodega.isEmpty()}">Aún no hay productos.</p>
+            <ul class="bars">
+                <li th:each="barra : ${porBodega}">
+                    <div class="bar-info">
+                        <span th:text="${barra.etiqueta()}"></span>
+                        <strong th:text="'$'+${#numbers.formatDecimal(barra.valor(), 1, 'POINT', 0, 'COMMA')}"></strong>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" th:style="|width: ${barra.porcentaje()}%|"></div></div>
+                </li>
+            </ul>
+        </article>
+
+        <article class="panel">
+            <h3>Pedidos por estado</h3>
+            <p class="empty" th:if="${porEstado.isEmpty()}">Aún no hay pedidos.</p>
+            <ul class="bars">
+                <li th:each="barra : ${porEstado}">
+                    <div class="bar-info">
+                        <span th:text="${barra.etiqueta()}"></span>
+                        <strong th:text="${#numbers.formatInteger(barra.valor(), 1)}"></strong>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" th:style="|width: ${barra.porcentaje()}%|"></div></div>
+                </li>
+            </ul>
+        </article>
+
+        <article class="panel">
+            <h3>Pedidos recientes</h3>
+            <p class="empty" th:if="${recientes.isEmpty()}">Aún no hay pedidos.</p>
+            <ul class="list">
+                <li th:each="pedido : ${recientes}">
+                    <div>
+                        <strong th:text="|#${pedido.id()} · ${pedido.cliente()}|"></strong>
+                        <small th:text="${pedido.fecha()}"></small>
+                    </div>
+                    <span class="badge" th:classappend="|badge-${pedido.tipo()}|" th:text="${pedido.estado()}"></span>
+                </li>
+            </ul>
+        </article>
+
+        <article class="panel panel-wide">
+            <h3>Alertas de stock bajo</h3>
+            <p class="empty" th:if="${stockBajo.isEmpty()}">Todos los productos tienen stock suficiente.</p>
+            <ul class="list list-scroll">
+                <li th:each="producto : ${stockBajo}">
+                    <div>
+                        <strong th:text="${producto.nombre()}"></strong>
+                        <small th:text="|${producto.categoria()} · ${producto.bodega()}|"></small>
+                    </div>
+                    <span class="badge badge-cancelado"
+                          th:text="${producto.stock() == 0} ? 'Agotado' : |Quedan ${producto.stock()}|"></span>
+                </li>
+            </ul>
+        </article>
+    </section>
+
+    <h2>Estado del inventario</h2>
+    <section>
+        <div class="search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/>
+                <path d="M21 21l-6 -6"/>
+            </svg>
+            <input class="search-input" id="search-dashboard" type="text" placeholder="">
+            <label for="search-dashboard">Buscar en el resumen</label>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <caption>Resumen de productos de inventario</caption>
+                <thead>
+                    <tr>
+                        <th>PRODUCTO</th>
+                        <th>CATEGORIA</th>
+                        <th>STOCK</th>
+                        <th>PRECIO</th>
+                        <th>VALOR TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="producto : ${productos}">
+                        <td th:text="${producto.nombre()}"></td>
+                        <td th:text="${producto.categoria()}"></td>
+                        <td th:text="${producto.stock()}"
+                            th:classappend="${producto.stock() <= stockMinimo} ? 'state-disable'"></td>
+                        <td th:text="'$'+${#numbers.formatDecimal(producto.precio(), 1, 'POINT', 0, 'COMMA')}"></td>
+                        <td th:text="'$'+${#numbers.formatDecimal(producto.valorTotal(), 1, 'POINT', 0, 'COMMA')}"></td>
+                    </tr>
+                    <tr th:if="${productos.isEmpty()}">
+                        <td colspan="5">Aún no hay productos registrados.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div id="modal-dashboard-cancel" class="modal">
+        <div class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="dash-cancel-title">
+            <div class="modal-header">
+                <h2 id="dash-cancel-title">Cancelar Pedido</h2>
+                <button type="button" class="btn-close-modal" data-cerrar aria-label="Cerrar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M18 6l-12 12"/>
+                        <path d="M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <p th:if="${pendientes.isEmpty()}">No hay pedidos pendientes por cancelar.</p>
+
+            <form id="form-dashboard-cancel" th:if="${!pendientes.isEmpty()}">
+                <label for="dash-cancel-order">Pedido pendiente</label>
+                <select id="dash-cancel-order" required>
+                    <option value="" disabled selected>Selecciona un pedido</option>
+                    <option th:each="pedido : ${pendientes}"
+                            th:value="${pedido.id()}"
+                            th:text="|#${pedido.id()} - ${pedido.cliente()} - ${pedido.fecha()} (${pedido.estado()})|"></option>
+                </select>
+
+                <div class="modal-btns">
+                    <button type="submit" class="btn-modal-cancel">Cancelar pedido</button>
+                    <button type="button" data-cerrar>Volver</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

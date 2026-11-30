@@ -1,112 +1,230 @@
-.cards { 
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 25px;
-  width: 100%;
-  margin-left: 0;
-  transition: all 1s ease;
+/* Componente Dashboard */
+#module-dashboard {
+  padding-bottom: 30px;
 }
 
-.card { 
-  width: 310px;
-  height: 115px;
-  margin-bottom: 30px;;
+#module-dashboard .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 0 15px;
+}
+
+#module-dashboard .card,
+#module-dashboard .panel {
   border: 2px solid var(--border-light);
   border-radius: 15px;
   background-color: var(--table-content-bg-light);
-  flex-shrink: 0;
   box-sizing: border-box;
-  transform: translateX(0);
-  transition: margin 1s ease, transform 1s ease;
+  min-width: 0;
 }
 
-body.dark .card { 
-  border: 2px solid var(--border-dark);
+body.dark #module-dashboard .card,
+body.dark #module-dashboard .panel {
+  border-color: var(--border-dark);
   background-color: var(--table-content-bg-dark);
-  box-sizing: border-box;
 }
 
-.card p,
-.card h2 { 
-  margin-top: 15px;
-  margin-left: 15px;
+#module-dashboard .card {
+  padding: 15px;
 }
 
-.card p {
-  font-weight: bold;
-  font-size: 32px;
+#module-dashboard .card h2,
+#module-dashboard .card p {
+  margin: 0;
 }
 
-.card h2 {
+#module-dashboard .card h2 {
+  font-size: 16px;
   font-weight: normal;
+}
+
+#module-dashboard .card-value {
+  margin-top: 8px;
+  font-size: 32px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+body.dark #module-dashboard .card-value {
+  color: var(--text-dark);
+}
+
+#module-dashboard .card-detail,
+#module-dashboard small,
+#module-dashboard .summary-line,
+#module-dashboard .empty {
+  font-size: 13px;
+  color: var(--text-muted-light);
+  justify-content: space-around;
+}
+
+body.dark #module-dashboard .card-detail,
+body.dark #module-dashboard small,
+body.dark #module-dashboard .summary-line,
+body.dark #module-dashboard .empty {
+  color: var(--text-muted-dark);
+}
+
+#module-dashboard .card-alert,
+body.dark #module-dashboard .card-alert {
+  border-color: var(--terciary);
+}
+
+#module-dashboard .summary-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 12px 20px 0;
+}
+
+#module-dashboard .section-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 0 40px;
+}
+
+#module-dashboard .section-buttons button {
+  margin: 0;
+  padding: 10px 18px;
+  font-size: 18px;
+}
+
+#module-dashboard .section-buttons button:nth-child(2) {
+  color: var(--text-light);
+  background-color: var(--secundary);
+}
+
+#module-dashboard .section-buttons button:nth-child(3) {
+  color: var(--text-light);
+  background-color: var(--terciary);
+}
+
+#module-dashboard .panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+  padding: 0 15px;
+}
+
+#module-dashboard .panel {
+  padding: 18px;
+}
+
+#module-dashboard .panel-wide {
+  grid-column: 1 / -1;
+}
+
+#module-dashboard .panel h3 {
+  margin: 0 0 15px;
   font-size: 16px;
 }
 
-.section-buttons {  /*Componente Dashboard*/
+#module-dashboard .bars,
+#module-dashboard .list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#module-dashboard .bars li {
+  margin-bottom: 12px;
+}
+
+#module-dashboard .bar-info {
   display: flex;
-  margin-left: 40px;
-  justify-content: left;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+  font-size: 14px;
 }
 
-.section-buttons button { /*Componente Dashboard*/
-  padding-top: 10px;
-  padding-bottom: 10px;
-  font-size: 20px;
-  border: 1px, groove, var(--border-light-alternative);
-  border-radius: 10px;
-}
-
-.section-buttons button:nth-child(2) { /*Componente Dashboard*/
-  color: var(--text-light);
+#module-dashboard .bar-track {
+  height: 8px;
+  border-radius: 4px;
   background-color: var(--secundary);
-  border: 1px, groove, var(--border-light-alternative);
-  border-radius: 10px;
+  overflow: hidden;
 }
 
-.section-buttons button:nth-child(3) { /*Componente Dashboard*/
-  color: var(--text-light);
-  background-color: var(--terciary);
-  border: 1px, groove, var(--border-light-alternative);
-  border-radius: 10px;
+body.dark #module-dashboard .bar-track {
+  background-color: var(--border-dark);
+}
+
+#module-dashboard .bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background-color: var(--primary);
+}
+
+#module-dashboard .list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 14px;
+}
+
+body.dark #module-dashboard .list li {
+  border-color: var(--border-dark);
+}
+
+#module-dashboard .list li:last-child {
+  border-bottom: none;
+}
+
+#module-dashboard .list small {
+  display: block;
+}
+
+#module-dashboard .list-scroll {
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+#module-dashboard .badge {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e293b;
+  background-color: var(--secundary);
+}
+
+#module-dashboard .badge-pendiente { background-color: #fde68a; }
+#module-dashboard .badge-proceso { background-color: var(--bg-primary); }
+#module-dashboard .badge-entregado { background-color: #bbf7d0; }
+#module-dashboard .badge-cancelado { background-color: #fecaca; }
+
+#module-dashboard table {
+  width: calc(100% - 30px);
+}
+
+#module-dashboard .modal-btns button {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  #module-dashboard .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 700px) {
-  .cards {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-    padding: 0 15px;
-    box-sizing: border-box;
-    margin-left: 0;
-  }
-
-  .recogido .cards {
-    margin-left: 0;
-    transform: none;
-  }
-
-  .card {
-    width: 100%;
-    max-width: 400px;
-    height: auto;
-    min-height: 115px;
-    margin-bottom: 0;
-  }
-
-  .card h1 {
-    word-break: break-word;
-  }
-
-  .section-buttons {
+  #module-dashboard .section-buttons {
     flex-direction: column;
-    gap: 10px;
     margin: 0 15px;
   }
 
-  .section-buttons button {
-    margin-right: 0;
+  #module-dashboard .section-buttons button {
     justify-content: center;
-    box-sizing: border-box;
+  }
+
+  #module-dashboard table {
+    width: 100%;
   }
 }
