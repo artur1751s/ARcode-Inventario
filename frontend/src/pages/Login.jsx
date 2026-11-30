@@ -12,6 +12,8 @@ export default function Login({ navigate }) {
     const link = document.createElement("link");
     link.rel = "stylesheet"; link.href = "/CSS/auth.css"; link.dataset.auth = "true";
     document.head.append(link);
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("registrado")) mostrarAlerta("Cuenta creada correctamente. Ya puedes iniciar sesión.");
     return () => link.remove();
   }, []);
 
