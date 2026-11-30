@@ -3,7 +3,6 @@ package com.arcode.arcode.view;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,23 +17,24 @@ import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class ClientesView {
+    private static final String REACT_APP = "forward:/app/index.html";
+
     @Autowired
     private ClientesRepository clientesRepository;
+
     @GetMapping("/main/module/clientes")
-    public String lista(Model model) {
-        model.addAttribute("clientes", clientesRepository.findAll());
-        return "components/clientes";
+    public String lista() {
+        return REACT_APP;
     }
 
     @GetMapping("/clientes/register")
-    public String form(Model model) {
-        model.addAttribute("clientes", new Clientes());
-        return "auth/register";
+    public String form() {
+        return REACT_APP;
     }
 
     @GetMapping("/clientes/login")
     public String main() {
-        return "auth/login";
+        return REACT_APP;
     }
 
     @PostMapping("/clientes/logout")
@@ -43,9 +43,9 @@ public class ClientesView {
         return ResponseEntity.noContent().build();
     }
 
+    // Se conserva el registro tradicional para guardar la cuenta con la misma lógica y cifrado.
     @PostMapping("/clientes/save")
     public String save(@ModelAttribute Clientes clientes) {
-        // El registro siempre crea una cuenta nueva, nunca modifica una existente
         clientes.setId_cliente(null);
 
         if (clientes.getCorreo() == null || clientes.getCorreo().isBlank()
