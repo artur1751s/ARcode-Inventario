@@ -54,7 +54,13 @@
                 
                     <div class="form-group">
                         <label for="create-order-status">Estado del pedido</label>
-                        <input type="text" id="create-order-status" th:field="*{estado_pedido}" placeholder="Ingrese el estado del pedido">
+                        <select id="create-order-status" th:field="*{estado_pedido}" required>
+                            <option value="" disabled selected>Selecciona un estado</option>
+                            <option value="PENDIENTE">Pendiente</option>
+                            <option value="EN PROCESO">En proceso</option>
+                            <option value="ENTREGADO">Entregado</option>
+                            <option value="CANCELADO">Cancelado</option>
+                        </select>
                     </div>
                     
                     <div class="modal-btns">
@@ -89,7 +95,7 @@
                         </td>
                         <td th:text="${pedido.fecha}"></td>
                         <td th:text="${pedido.estado_pedido}"
-                            th:style="${pedido.estado_pedido == 'ENTREGADO'} ? 'color: green;' : (${pedido.estado_pedido == 'PENDIENTE'} ? 'color: #F5D922;' : 'color: #ED6A5E;')">
+                            th:style="${pedido.estado_pedido == 'ENTREGADO'} ? 'color: green;' : (${pedido.estado_pedido == 'PENDIENTE'} ? 'color: #F5D922;' : (${pedido.estado_pedido == 'EN PROCESO'} ? 'color: #1173d4;' : 'color: #ED6A5E;'))">
                         </td>
                         <td>
                             <div class="actions">
@@ -115,7 +121,7 @@
         <div id="modal-pedidos" class="modal">
             <div class="modal-contenido">
                 <div class="modal-header">
-                    <h2>Editar Producto</h2>
+                    <h2>Editar Pedido</h2>
                     <button id="btn-close-modal" class="btn-close-modal">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-x">
                             <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -140,7 +146,13 @@
                     <input type="date" id="edit-date" th:field="*{fecha}" placeholder="Ingrese la fecha del pedido">
                 
                     <label for="edit-order-status">Estado del pedido</label>
-                    <input type="text" id="edit-order-status" th:field="*{estado_pedido}" placeholder="Ingrese el estado del pedido">
+                    <select id="edit-order-status" th:field="*{estado_pedido}" required>
+                            <option value="" disabled selected>Selecciona un estado</option>
+                            <option value="PENDIENTE">Pendiente</option>
+                            <option value="EN PROCESO">En proceso</option>
+                            <option value="ENTREGADO">Entregado</option>
+                            <option value="CANCELADO">Cancelado</option>
+                        </select>
                     
                     <div class="modal-btns">
                         <button type="submit">Guardar</button>

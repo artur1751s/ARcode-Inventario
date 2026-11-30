@@ -124,7 +124,7 @@ public class DashboardView {
             return ResponseEntity.status(409).build();
         }
 
-        pedido.setEstado_pedido("Cancelado");
+        pedido.setEstado_pedido("CANCELADO");
         pedidosRepository.save(pedido);
 
         return ResponseEntity.noContent().build();
