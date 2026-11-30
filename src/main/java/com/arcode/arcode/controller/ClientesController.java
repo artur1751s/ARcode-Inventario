@@ -1,6 +1,7 @@
 package com.arcode.arcode.controller;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +35,20 @@ public class ClientesController {
     @GetMapping
     public List<Clientes> getAll() {
         return clientesRepository.findAll();
+    }
+
+    // Datos del usuario que inicio sesion, para mostrarlos en el menu lateral
+    @GetMapping("/me")
+    public ResponseEntity<Map<String, String>> me(HttpSession sesion) {
+        if (!(sesion.getAttribute(AuthInterceptor.USUARIO_SESION) instanceof Long id)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        return clientesRepository.findById(id)
+                .map(cliente -> ResponseEntity.ok(Map.of(
+                        "nombre", String.valueOf(cliente.getNombre()),
+                        "correo", String.valueOf(cliente.getCorreo()))))
+                .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
     }
 
     @GetMapping("/{id}")

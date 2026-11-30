@@ -128,6 +128,45 @@ navButtons.forEach(navButton => {
     });
 });
 
+//Muestra el usuario que inicio sesion encima del boton de cerrar sesion
+async function mostrarUsuario() {
+    try {
+        const respuesta = await fetch("/api/clientes/me");
+
+        if (!respuesta.ok) {
+            return;
+        }
+
+        const usuario = await respuesta.json();
+        const footer = document.querySelector("aside footer");
+        const bloque = document.createElement("div");
+
+        bloque.className = "user-info";
+        bloque.innerHTML = `
+            <span class="user-avatar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+                    <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+                </svg>
+            </span>
+            <div class="user-text">
+                <small>Sesión iniciada como</small>
+                <span class="user-email"></span>
+            </div>`;
+
+        // textContent evita que el correo se interprete como HTML
+        const correo = bloque.querySelector(".user-email");
+        correo.textContent = usuario.correo;
+        correo.title = usuario.correo;
+
+        footer.prepend(bloque);
+    } catch (error) {
+        console.error("No se pudo cargar el usuario: ", error);
+    }
+}
+
+mostrarUsuario();
+
 //botón logout
 const logout = document.getElementById("logout");
 
