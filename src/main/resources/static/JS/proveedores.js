@@ -1,3 +1,5 @@
+import { mostrarAlerta } from "./alertas.js";
+
 console.log("proveedores.js cargado✅");
 //Funcion para el modal de creacion
 document.addEventListener("click", (event) => {
@@ -105,11 +107,11 @@ async function actualizarProveedor(form) {
 
         console.log("Proveedor actualizado:", proveedorActualizado);
         cerrarModal();
-        alert("Proveedor actualizado correctamente");
+        await mostrarAlerta("Proveedor actualizado correctamente");
         location.reload()
     } catch (error) {
         console.error("Error al actualizar proveedor:", error);
-        alert("No se pudo actualizar el proveedor");
+        await mostrarAlerta("No se pudo actualizar el proveedor", "error");
     }
 }
 
@@ -153,7 +155,7 @@ async function userDisable(id) {
     if (updated) {
         window.location.reload();
     } else {
-        alert("No se pudo suspender el proveedor");
+        await mostrarAlerta("No se pudo suspender el proveedor", "error");
     }
 }
 
@@ -191,7 +193,7 @@ async function userEnable(id) {
     if (updated) {
         window.location.reload();
     } else {
-        alert("No se pudo habilitar el proveedor");
+        await mostrarAlerta("No se pudo habilitar el proveedor", "error");
     }
 }
 

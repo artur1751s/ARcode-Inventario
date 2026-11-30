@@ -1,3 +1,5 @@
+import { mostrarAlerta, mostrarConfirmacion } from "./alertas.js";
+
 console.log("dashboard.js cargado✅");
 
 // Acciones rapidas que abren el formulario de otro modulo
@@ -62,7 +64,7 @@ async function cancelarPedido(form) {
     const id = form.querySelector("select").value;
     const boton = form.querySelector("[type=submit]");
 
-    if (!confirm(`¿Seguro que deseas cancelar el pedido #${id}?`)) {
+    if (!(await mostrarConfirmacion(`¿Seguro que deseas cancelar el pedido #${id}?`))) {
         return;
     }
 
@@ -75,11 +77,11 @@ async function cancelarPedido(form) {
             throw new Error(`Error HTTP: ${response.status}`);
         }
 
-        alert("Pedido cancelado correctamente");
+        await mostrarAlerta("Pedido cancelado correctamente");
         await recargarDashboard();
     } catch (error) {
         console.error("Error al cancelar pedido:", error);
-        alert("No se pudo cancelar el pedido");
+        await mostrarAlerta("No se pudo cancelar el pedido", "error");
         boton.disabled = false;
     }
 }

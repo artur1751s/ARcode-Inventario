@@ -1,3 +1,5 @@
+import { mostrarAlerta } from "./alertas.js";
+
 console.log ("pedidos.js cargado✅")
 //Funcion para el modal de creacion
 document.addEventListener("click", (event) => {
@@ -103,11 +105,11 @@ async function actualizarInventario(form) {
 
         console.log("Pedido actualizado:", pedidoActualizado);
         cerrarModal();
-        alert("Pedido actualizado correctamente");
+        await mostrarAlerta("Pedido actualizado correctamente");
         location.reload()
     } catch (error) {
         console.error("Error al actualizar pedido:", error);
-        alert("No se pudo actualizar el pedido");
+        await mostrarAlerta("No se pudo actualizar el pedido", "error");
     }
 }
 

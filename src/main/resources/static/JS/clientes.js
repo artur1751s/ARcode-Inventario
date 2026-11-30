@@ -1,3 +1,5 @@
+import { mostrarAlerta } from "./alertas.js";
+
 console.log("clientes.js cargado✅");
 
 document.addEventListener("click", (event) => {
@@ -75,11 +77,11 @@ async function actualizarCliente(form) {
 
         console.log("Cliente actualizado:", clienteActualizado);
         cerrarModal();
-        alert("Cliente actualizado correctamente");
+        await mostrarAlerta("Cliente actualizado correctamente");
         location.reload()
     } catch (error) {
         console.error("Error al actualizar cliente:", error);
-        alert("No se pudo actualizar el cliente");
+        await mostrarAlerta("No se pudo actualizar el cliente", "error");
     }
 }
 
@@ -123,7 +125,7 @@ async function userDisable(id) {
     if (updated) {
         window.location.reload();
     } else {
-        alert("No se pudo suspender el cliente");
+        await mostrarAlerta("No se pudo suspender el cliente", "error");
     }
 }
 
@@ -161,7 +163,7 @@ async function userEnable(id) {
     if (updated) {
         window.location.reload();
     } else {
-        alert("No se pudo habilitar el cliente");
+        await mostrarAlerta("No se pudo habilitar el cliente", "error");
     }
 }
 
