@@ -17,6 +17,19 @@ export default function Layout({ path, navigate, children }) {
   const activeId = active === "module" ? "dashboard" : active;
 
   useEffect(() => {
+    const styles = ["/CSS/main.css", "/CSS/dashboard.css", "/CSS/modal.css"];
+    const links = styles.map(href => {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = href;
+      link.dataset.applicationStyle = "true";
+      document.head.append(link);
+      return link;
+    });
+    return () => links.forEach(link => link.remove());
+  }, []);
+
+  useEffect(() => {
     document.body.classList.toggle("dark", dark);
     localStorage.setItem("darkMode", dark ? "on" : "off");
   }, [dark]);
