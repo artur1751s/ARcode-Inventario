@@ -36,7 +36,11 @@ export default function Inventario({ location }) {
       .join(" ").toLowerCase().includes(search.toLowerCase())
   ), [productos, bodegas, search]);
 
-  const onField = setter => event => setter(current => ({ ...current, [event.target.name]: event.target.value }));
+  const onField = setter => event => {
+    const { name, value } = event.target;
+    const nextValue = ["precio", "stock", "id_bodega"].includes(name) ? value.replace(/[^0-9]/g, "") : value;
+    setter(current => ({ ...current, [name]: nextValue }));
+  };
   const numeric = form => ({ ...form, precio: Number(form.precio), stock: Number(form.stock), id_bodega: Number(form.id_bodega) });
 
   async function create(event) {
