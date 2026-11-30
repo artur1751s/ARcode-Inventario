@@ -34,14 +34,14 @@ public class PedidosView {
     @PostMapping("/pedidos/save")
     public String save(@ModelAttribute("pedido") Pedidos pedidos, RedirectAttributes ra) {
         pedidosRepository.save(pedidos);
-        ra.addAttribute("message", "Pedido creado con exito");
+        ra.addAttribute("message", "Pedido creado con éxito");
         return "redirect:/main/pedidos";
     }
 
     @PostMapping("/pedidos/delete/{id}")
     public String delete(@PathVariable Long id, RedirectAttributes ra) {
         pedidosRepository.deleteById(id);
-        ra.addAttribute("message", "Pedido eliminado con exito");
+        ra.addAttribute("message", "Pedido eliminado con éxito");
         return "redirect:/main/pedidos";
     }
 }

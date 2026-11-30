@@ -29,14 +29,14 @@ public class ProveedoresView {
     public String save(@ModelAttribute("proveedor") Proveedores proveedores, RedirectAttributes ra) {
         proveedores.setEstado("ACTIVO");
         proveedoresRepository.save(proveedores);
-        ra.addAttribute("message", "Proveedor creado con exito");
+        ra.addAttribute("message", "Proveedor creado con éxito");
         return "redirect:/main/proveedores";
     }
 
     @PostMapping("/proveedores/delete/{id}")
     public String delete(@PathVariable Long id, RedirectAttributes ra) {
         proveedoresRepository.deleteById(id);
-        ra.addAttribute("message", "Proveedor eliminado con exito");
-        return "redirect:/main/th/proveedores";
+        ra.addAttribute("message", "Proveedor eliminado con éxito");
+        return "redirect:/main/proveedores";
     }
 }
