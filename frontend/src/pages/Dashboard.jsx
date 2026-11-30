@@ -3,8 +3,6 @@ import { api } from "../api.js";
 import { mostrarAlerta, mostrarConfirmacion } from "../alertas.js";
 import { moneda, numero, tipoEstado, estadoPedidoClass } from "../utils.js";
 
-const minimoStock = 10;
-
 function BarList({ title, items, currency = true, emptyLabel }) {
   const maximum = Math.max(0, ...items.map(item => item.value));
   return (
@@ -25,18 +23,19 @@ function BarList({ title, items, currency = true, emptyLabel }) {
 }
 
 export default function Dashboard({ navigate }) {
-  const [data, setData] = useState({ productos: [], bodegas: [], pedidos: [], clientes: [], proveedores: [] });
+  const [data, setData] = useState({ productos: [], bodegas: [], pedidos: [], clientes: [], proveedores: [], stockMinimo: 10 });
+  const minimoStock = Number(data.stockMinimo ?? 10);
   const [search, setSearch] = useState("");
   const [selectedOrder, setSelectedOrder] = useState("");
   const [cancelOpen, setCancelOpen] = useState(false);
 
   async function load() {
     try {
-      const [productos, bodegas, pedidos, clientes, proveedores] = await Promise.all([
+      const [productos, bodegas, pedidos, clientes, proveedores, config] = await Promise.all([
         api("/api/productos"), api("/api/bodegas"), api("/api/pedidos"),
-        api("/api/clientes"), api("/api/proveedores")
+        api("/api/clientes"), api("/api/proveedores"), api("/api/dashboard/config")
       ]);
-      setData({ productos, bodegas, pedidos, clientes, proveedores });
+      setData({ productos, bodegas, pedidos, clientes, proveedores, stockMinimo: config.stockMinimo });
     } catch (error) {
       await mostrarAlerta(error.message || "No fue posible cargar el dashboard", "error");
     }
