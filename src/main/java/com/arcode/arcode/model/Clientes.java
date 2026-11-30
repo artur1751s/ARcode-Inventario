@@ -1,5 +1,7 @@
 package com.arcode.arcode.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -28,6 +30,7 @@ public class Clientes {
     @NotBlank(message = "!Debes de ingresar tu numero telefonico!")
     private String telefono;
     @NotBlank(message = "!La contraseña es obligatorio!")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY) // nunca se devuelve en la API
     private String contrasena;
     @NotNull(message = "!Debes de ingresar tu identificacion!")
     private Integer identificacion;

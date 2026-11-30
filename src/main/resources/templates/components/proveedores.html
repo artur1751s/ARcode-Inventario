@@ -19,7 +19,7 @@
                 <path d="M21 21l-6 -6"/>
             </svg>
             <input class="search-input" id="search-suppliers" type="text" placeholder="">
-            <label>Buscar Proveedores</label>
+            <label for="search-suppliers">Buscar Proveedores</label>
         </div>
 
         <div id="modal-proveedores-create" class="modal">
@@ -42,22 +42,22 @@
                     
                     <div class="form-group full">
                         <label for="create-identification">Identificacion</label>
-                        <input type="text" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')" inputmode="numeric" id="create-identification" th:field="*{identificacion}" placeholder="Ingrese la identificacion del proveedor">
+                        <input type="text" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')" inputmode="numeric" id="create-identification" th:field="*{identificacion}" placeholder="Ingrese la identificacion del proveedor" required>
                     </div>
                 
                     <div class="form-group">
                         <label for="create-company">Empresa</label>
-                        <input type="text" maxlength="100" id="create-company" th:field="*{empresa}" placeholder="Ingrese la empresa proveedora">
+                        <input type="text" maxlength="100" id="create-company" th:field="*{empresa}" placeholder="Ingrese la empresa proveedora" required>
                     </div>
                 
                     <div class="form-group">
                         <label for="create-number">Telefono</label>
-                        <input type="text" maxlength="12" oninput="this.value = this.value.replace(/[^0-9]/g, '')" inputmode="numeric" id="create-number" th:field="*{telefono}" placeholder="Ingrese el numero telefonico">
+                        <input type="text" maxlength="12" oninput="this.value = this.value.replace(/[^0-9]/g, '')" inputmode="numeric" id="create-number" th:field="*{telefono}" placeholder="Ingrese el numero telefonico" required>
                     </div>
                     
                     <div class="form-group">
                         <label for="create-email">Correo</label>
-                        <input type="email" maxlength="100" id="create-email" th:field="*{correo}" placeholder="Ingrese la categoria del producto">
+                        <input type="email" maxlength="100" id="create-email" th:field="*{correo}" placeholder="Ingrese el correo del proveedor" required>
                     </div>
                     
                     <div class="modal-btns">

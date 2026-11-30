@@ -34,14 +34,14 @@ public class ProductosView {
     @PostMapping("/productos/save")
     public String save(@ModelAttribute("producto") Productos productos, RedirectAttributes ra) {
         productosRepository.save(productos);
-        ra.addAttribute("message", "Producto creado con exito");
+        ra.addAttribute("message", "Producto creado con éxito");
         return "redirect:/main/inventario";
     }
 
     @PostMapping("/productos/delete/{id}")
     public String delete(@PathVariable Long id, RedirectAttributes ra) {
         productosRepository.deleteById(id);
-        ra.addAttribute("message", "Producto eliminado con exito");
+        ra.addAttribute("message", "Producto eliminado con éxito");
         return "redirect:/main/inventario";
     }
 }

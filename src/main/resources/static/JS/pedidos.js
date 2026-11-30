@@ -75,7 +75,10 @@ function abrirModalEditar(id) {
     
     document.getElementById("edit-client").value = boton.dataset.cliente;
     document.getElementById("edit-date").value = celdas[2].textContent.trim();
-    document.getElementById("edit-order-status").value = celdas[3].textContent.trim();
+    // Si el pedido tiene un estado antiguo que no esta en la lista, se pide elegir uno
+    const estado = document.getElementById("edit-order-status");
+    const actual = celdas[3].textContent.trim().toUpperCase();
+    estado.value = [...estado.options].some(opcion => opcion.value === actual) ? actual : "";
     
     document.getElementById("modal-pedidos").classList.add("activo");
 }

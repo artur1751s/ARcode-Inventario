@@ -10,6 +10,12 @@
         <link rel="stylesheet" href="/CSS/modal.css">
         <link rel="stylesheet" href="/CSS/alertas.css">
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+        <noscript>
+            <style>
+                aside { display: none; }
+                main { margin-left: 0; }
+            </style>
+        </noscript>
     </head>
 
     <body>
@@ -76,22 +82,37 @@
             </nav>
             
             <footer>
-                <button id="logout" aria-label="Cerrar Sesión">Cerrar Sesión</button>
+                <button id="logout" aria-label="Cerrar Sesión">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" />
+                        <path d="M9 12h12l-3 -3" />
+                        <path d="M18 15l3 -3" />
+                    </svg>
+                    Cerrar Sesión
+                </button>
                 <button id="darkMode" aria-label="Alternar modo oscuro">🌙</button>
             </footer>
         </aside>
         <main>
             <noscript>
-                <h1 style="color: red;">¡Error!</h1>
-                <h2>Tienes <span style="color: #F0DB4F;">JavaScript</span> Desactivado</h2>
-                <p>Para esta pagina es necesario que tengas JavaScript Activo!!</p>
-                <p>Por favor Activalo!</p>
+                <div class="noscript-aviso" role="alert">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M12 9v4" />
+                        <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z" />
+                        <path d="M12 16h.01" />
+                    </svg>
+                    <h2>JavaScript está desactivado</h2>
+                    <p>ARcode necesita JavaScript para mostrar el dashboard, el inventario, los pedidos y el resto de secciones.</p>
+                    <p>Actívalo en la configuración de tu navegador y vuelve a cargar la página.</p>
+                </div>
             </noscript>
             <!--Carga de Cada Componente-->
         </main>
         <script type="module" src="/JS/main.js"></script>
         <script type="module" src="/JS/dashboard.js"></script>
-        <script type="module" src="/JS/inventario.js"></script>
+        <script type="module" src="/JS/Inventario.js"></script>
         <script type="module" src="/JS/clientes.js"></script>
         <script type="module" src="/JS/pedidos.js"></script>
         <script type="module" src="/JS/proveedores.js"></script>
