@@ -1,14 +1,17 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
+
+const projectDir = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  root: __dirname,
+  root: projectDir,
   plugins: [react()],
   base: "/app/",
   publicDir: false,
   build: {
-    outDir: resolve(__dirname, "../src/main/resources/static/app"),
+    outDir: resolve(projectDir, "../src/main/resources/static/app"),
     emptyOutDir: true,
     manifest: true
   },
