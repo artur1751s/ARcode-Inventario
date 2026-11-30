@@ -24,7 +24,11 @@ export default function Proveedores() {
     [p.id_proveedor, p.nombre, p.identificacion, p.empresa, p.telefono, p.correo, p.estado]
       .join(" ").toLowerCase().includes(search.toLowerCase())
   ), [proveedores, search]);
-  const onField = setter => event => setter(current => ({ ...current, [event.target.name]: event.target.value }));
+  const onField = setter => event => {
+    const { name, value } = event.target;
+    const nextValue = ["identificacion", "telefono"].includes(name) ? value.replace(/[^0-9]/g, "") : value;
+    setter(current => ({ ...current, [name]: nextValue }));
+  };
   const payload = form => ({ ...form, identificacion: Number(form.identificacion) });
 
   async function create(event) {
