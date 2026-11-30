@@ -1,3 +1,5 @@
+import { mostrarAlerta } from "./alertas.js";
+
 console.log("auth.js cargado✅");
 
 const login = document.getElementById("login");
@@ -93,18 +95,18 @@ if (formLogin) {
       const mensaje = await respuesta.text();
 
       if (respuesta.ok) {
-        alert(mensaje);
+        await mostrarAlerta(mensaje);
 
         unload = true;
 
         window.location.href = '/main/dashboard';
       } else {
-        alert(mensaje);
+        await mostrarAlerta(mensaje, "error");
       }
 
     } catch (error) {
       console.error('Error al iniciar sesion: ', error);
-      alert('No se pudo conectar con el servidor.');
+      await mostrarAlerta('No se pudo conectar con el servidor.', "error");
     }
   });
 }
