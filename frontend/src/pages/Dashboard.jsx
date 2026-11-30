@@ -5,12 +5,12 @@ import { moneda, numero, tipoEstado, estadoPedidoClass } from "../utils.js";
 
 const minimoStock = 10;
 
-function BarList({ title, items, currency = true }) {
+function BarList({ title, items, currency = true, emptyLabel }) {
   const maximum = Math.max(0, ...items.map(item => item.value));
   return (
     <article className="panel">
       <h3>{title}</h3>
-      {!items.length ? <p className="empty">Aún no hay datos.</p> : (
+      {!items.length ? <p className="empty">{emptyLabel}</p> : (
         <ul className="bars">
           {items.map((item, index) => (
             <li key={`${item.label}-${index}`}>
@@ -113,9 +113,9 @@ export default function Dashboard({ navigate }) {
         <button type="button" data-accion="cancelar" onClick={() => setCancelOpen(true)}>Cancelar Pedido</button>
       </div>
       <section className="panels">
-        <BarList title="Valor del inventario por categoría" items={porCategoria} />
-        <BarList title="Valor del inventario por bodega" items={porBodega} />
-        <BarList title="Pedidos por estado" items={porEstado} currency={false} />
+        <BarList title="Valor del inventario por categoría" items={porCategoria} emptyLabel="Aún no hay productos." />
+        <BarList title="Valor del inventario por bodega" items={porBodega} emptyLabel="Aún no hay productos." />
+        <BarList title="Pedidos por estado" items={porEstado} currency={false} emptyLabel="Aún no hay pedidos." />
         <article className="panel">
           <h3>Pedidos recientes</h3>
           {!pedidos.length ? <p className="empty">Aún no hay pedidos.</p> : <ul className="list">
@@ -137,7 +137,7 @@ export default function Dashboard({ navigate }) {
           {!filtered.length && <tr><td colSpan="5">Aún no hay productos registrados.</td></tr>}</tbody></table></div>
       </section>
       {cancelOpen && <div id="modal-dashboard-cancel" className="modal activo"><div className="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="dash-cancel-title">
-        <div className="modal-header"><h2 id="dash-cancel-title">Cancelar Pedido</h2><button type="button" className="btn-close-modal" onClick={() => setCancelOpen(false)} aria-label="Cerrar">×</button></div>
+        <div className="modal-header"><h2 id="dash-cancel-title">Cancelar Pedido</h2><button type="button" className="btn-close-modal" onClick={() => setCancelOpen(false)} aria-label="Cerrar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg></button></div>
         {!pendientes.length ? <p>No hay pedidos pendientes por cancelar.</p> : <form onSubmit={cancelOrder}>
           <label htmlFor="dash-cancel-order">Pedido pendiente</label>
           <select id="dash-cancel-order" value={selectedOrder} onChange={e => setSelectedOrder(e.target.value)} required>
