@@ -1,6 +1,8 @@
 package com.arcode.arcode.model;
 
-import java.sql.Date;
+import java.time.LocalDate;
+
+import org.springframework.format.annotation.DateTimeFormat;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -25,7 +27,8 @@ public class Pedidos {
     
     private Long id_cliente; //llave foranea de bodega
     @NotNull(message = "!La fecha del pedido es obligatoria!")
-    private Date fecha;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    private LocalDate fecha;
     @NotBlank(message = "!Se debe ingresar en que estado se encuentra el pedido!")
     private String estado_pedido;
 }

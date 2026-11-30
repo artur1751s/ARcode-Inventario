@@ -1,6 +1,7 @@
 package com.arcode.arcode.view;
 
 import java.text.Normalizer;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -78,7 +79,7 @@ public class DashboardView {
 
         // Pedidos (los mas recientes primero)
         List<FilaPedido> pedidos = pedidosRepository.findAll().stream()
-                .sorted(Comparator.comparing(Pedidos::getFecha, Comparator.nullsFirst(Comparator.<java.sql.Date>naturalOrder()))
+                .sorted(Comparator.comparing(Pedidos::getFecha, Comparator.nullsFirst(Comparator.<LocalDate>naturalOrder()))
                         .thenComparing(Pedidos::getId_pedido)
                         .reversed())
                 .map(p -> filaPedido(p, clientes))
