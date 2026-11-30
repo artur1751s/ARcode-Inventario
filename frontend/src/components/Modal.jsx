@@ -1,12 +1,9 @@
-export default function Modal({ open, title, onClose, children, wide = false }) {
+export default function Modal({ open, title, onClose, children }) {
   if (!open) return null;
 
   return (
-    <div className="modal activo" role="presentation" onMouseDown={event => {
-      if (event.target === event.currentTarget) onClose();
-    }}>
-      <div className="modal-contenido" role="dialog" aria-modal="true" aria-label={title}
-        style={wide ? { width: "620px" } : undefined}>
+    <div className="modal activo" role="presentation">
+      <div className="modal-contenido" role="dialog" aria-modal="true" aria-label={title}>
         <div className="modal-header">
           <h2>{title}</h2>
           <button type="button" className="btn-close-modal" onClick={onClose} aria-label="Cerrar">
