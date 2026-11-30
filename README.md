@@ -11,7 +11,7 @@ Sistema de inventario con backend Java / Spring Boot, MySQL e interfaz React.
 
 ## Ejecución en desarrollo
 
-Requisitos: JDK 26, Maven (o usar el wrapper incluido) y MySQL.
+Requisitos: JDK 26, Maven (o usar el wrapper incluido) y MySQL. Para ejecutar Vite por separado también necesitas Node.js 22.12 o superior y npm.
 
 1. Configura la conexión a MySQL en `src/main/resources/application.properties`.
 2. Inicia Spring Boot desde la raíz:
