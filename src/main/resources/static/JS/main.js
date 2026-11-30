@@ -1,3 +1,5 @@
+import { mostrarAlerta, mostrarConfirmacion } from "./alertas.js";
+
 console.log("main.js cargado✅");
 
 const main = document.querySelector("main");
@@ -24,6 +26,13 @@ window.addEventListener('load', () => {
         ruta = "dashboard";
     }
     
+    // Mensaje que envia el servidor despues de crear o eliminar
+    const mensaje = new URLSearchParams(window.location.search).get("message");
+
+    if (mensaje) {
+        mostrarAlerta(mensaje);
+    }
+
     cargarSeccion("/main/module/"+ruta);
     
     const buttons = document.querySelectorAll("aside nav button");
@@ -134,5 +143,20 @@ document.addEventListener('input', (e) => {
                 "" :
                 "none";
         });
+    }
+});
+
+//Pide confirmacion antes de enviar cualquier formulario de eliminar
+document.addEventListener("submit", async (event) => {
+    const form = event.target;
+
+    if (!form.getAttribute("action")?.includes("/delete/")) {
+        return;
+    }
+
+    event.preventDefault();
+
+    if (await mostrarConfirmacion("¿Seguro que deseas eliminar este registro? Esta acción no se puede deshacer.")) {
+        form.submit();
     }
 });
