@@ -14,10 +14,15 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.arcode.arcode.DTO.LoginDTO;
 import com.arcode.arcode.model.Clientes;
 import com.arcode.arcode.repository.ClientesRepository;
+import com.arcode.arcode.security.AuthInterceptor;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 
 @RestController
 @RequestMapping("/api/clientes")
@@ -36,7 +41,7 @@ public class ClientesController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody LoginDTO datos) {
+    public ResponseEntity<?> login(@RequestBody LoginDTO datos, HttpServletRequest request) {
     // Buscar el cliente mediante su correo
     Optional<Clientes> cliente = clientesRepository.findByCorreo(datos.getCorreo());
 
@@ -60,7 +65,11 @@ public class ClientesController {
                 .body("El usuario se encuentra suspendido");
     }
 
-    // Si todas las validaciones son correctas
+    // Si todas las validaciones son correctas, se inicia la sesion con un id nuevo
+    request.getSession();
+    request.changeSessionId();
+    request.getSession().setAttribute(AuthInterceptor.USUARIO_SESION, clienteEncontrado.getId_cliente());
+
     return ResponseEntity.ok("Autenticación satisfactoria");
 }
 
@@ -79,7 +88,12 @@ public class ClientesController {
     }
 
     @PutMapping("/{id}/estado")
-    public Clientes actualizarEstado(@PathVariable Long id, @RequestBody String estado) {
+    public Clientes actualizarEstado(@PathVariable Long id, @RequestBody String estado, HttpSession sesion) {
+        // Nadie puede suspender su propia cuenta
+        if (id.equals(sesion.getAttribute(AuthInterceptor.USUARIO_SESION)) && !"ACTIVO".equals(estado)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "No puedes suspender tu propia cuenta");
+        }
+
         return clientesRepository.findById(id).map(cliente -> {
             cliente.setEstado(estado);
             

@@ -2,6 +2,20 @@ console.log("main.js cargado✅");
 
 const main = document.querySelector("main");
 
+// Si la sesion expira, cualquier peticion devuelve 401 y se vuelve al login
+const fetchOriginal = window.fetch;
+
+window.fetch = async (...args) => {
+    const response = await fetchOriginal(...args);
+
+    if (response.status === 401) {
+        window.location.replace("/clientes/login");
+        return new Promise(() => {});
+    }
+
+    return response;
+};
+
 //Carga inicial de la pagina, comprueba el ultimo estado y lo carga
 window.addEventListener('load', () => {
     let ruta = window.location.pathname.split("/").pop();
@@ -85,8 +99,9 @@ navButtons.forEach(navButton => {
 //botón logout
 const logout = document.getElementById("logout");
 
-logout.addEventListener('click', () => {
-    window.location.href = '/clientes/login';
+logout.addEventListener('click', async () => {
+    await fetch('/clientes/logout', { method: 'POST' });
+    window.location.replace('/clientes/login');
 });
 
 //Funcionalidad del boton del modo oscuro

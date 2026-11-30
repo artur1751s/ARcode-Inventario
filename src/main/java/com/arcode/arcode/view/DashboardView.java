@@ -29,6 +29,7 @@ import com.arcode.arcode.repository.PedidosRepository;
 import com.arcode.arcode.repository.ProductosRepository;
 import com.arcode.arcode.repository.ProveedoresRepository;
 
+@SuppressWarnings("null")
 @Controller
 public class DashboardView {
     @Autowired
