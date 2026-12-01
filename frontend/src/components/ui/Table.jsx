@@ -1,0 +1,2 @@
+function Table({caption,headers,rows,search,empty="Aún no hay registros."}){const term=search.toLowerCase(),filtered=rows.filter(r=>r.search.toLowerCase().includes(term));return <div className="table-container"><table><caption>{caption}</caption><thead><tr>{headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{filtered.map(r=><tr key={r.id}>{r.cells}</tr>)}{!filtered.length&&<tr><td colSpan={headers.length}>{empty}</td></tr>}</tbody></table></div>}
+export default Table;
