@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import AuthPage from "./pages/AuthPage.jsx";
 import AppLayout from "./layout/AppLayout.jsx";
 
