@@ -1,10 +1,27 @@
 # ARcode Inventario
 
-Sistema de gestión de inventario con backend Spring Boot y frontend React.
+Sistema de inventario con interfaz **React + Vite** y backend **Java Spring Boot + MySQL**. El backend conserva los controladores, entidades, repositorios, autenticación por sesión y operaciones de inventario existentes; React consume la API REST.
 
-## Estructura
+## Requisitos
+- Java 26 (según `backend/pom.xml`)
+- MySQL en ejecución y base de datos `arcode`
+- Node.js 20 o superior y npm
 
-- `backend/`: API REST Java, Spring Boot, JPA y MySQL.
-- `frontend/`: interfaz React con Vite.
+## Ejecutar para pruebas
+1. Configura MySQL y revisa las credenciales de `backend/src/main/resources/application.properties`.
+2. En una terminal inicia Spring Boot:
+   ```powershell
+   cd backend
+   .\mvnw.cmd spring-boot:run
+   ```
+3. En otra terminal inicia React:
+   ```powershell
+   cd frontend
+   npm install
+   npm run dev
+   ```
+4. Abre http://localhost:5173.
 
-Consulta `frontend/README.md` para iniciar el cliente y `backend/README.md` para configurar el servidor.
+Vite envía las rutas `/api` al backend en el puerto 8080, por lo que las peticiones de autenticación conservan la cookie de sesión.
+
+Para compilar el frontend: `cd frontend && npm run build`.

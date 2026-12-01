@@ -165,3 +165,23 @@ body.dark .modal-contenido select option {
 body.dark .btn-modal-cancel {
     color: var(--text-dark)
 }
+
+/* Formularios en los modales de los módulos */
+.modal-contenido .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+.modal-contenido .full { grid-column: 1 / 3; }
+.modal-contenido .form-group { min-width: 0; }
+.modal-contenido .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+@media (max-width: 700px) {
+    .modal-contenido .form-grid { grid-template-columns: 1fr; }
+    .modal-contenido .form-group,
+    .modal-contenido .full { grid-column: 1; }
+}
