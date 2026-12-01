@@ -664,3 +664,40 @@ td .user-disable {
     white-space: nowrap;
   }
 }
+
+/* Navegación React: los enlaces conservan la apariencia de los botones originales */
+nav a {
+  display: flex;
+  position: relative;
+  align-items: center;
+  font-size: 18px;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+  border: none;
+  padding: 7px 0 7px 5px;
+  width: 100%;
+  gap: 10px;
+  background-color: unset;
+  cursor: pointer;
+  transition: all .3s;
+  box-sizing: border-box;
+}
+body.dark nav a { color: var(--text-dark); }
+nav a:hover {
+  box-shadow: 0 2px 5px rgba(0,0,0,.5);
+  transform: scale(1.05) translate(3px, 2px);
+  z-index: 2;
+}
+nav a.selected {
+  border-radius: 10px;
+  color: #007bff;
+  font-weight: bold;
+  pointer-events: none;
+  transition: color 1s;
+  z-index: 1;
+}
+body.dark nav a.selected { color: #007bff; }
+@media (max-width: 700px) {
+  nav a:hover { box-shadow: none; transform: none; z-index: 0; }
+}

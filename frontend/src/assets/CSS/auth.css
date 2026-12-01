@@ -141,13 +141,13 @@ body:has(.auth-main) {
   width: 100%;
 }
 
-.auth-main .password-container .password-.auth-main input {
+.auth-main .password-container .password-input {
   width: 100%;
   box-sizing: border-box;
   padding-right: 45px;
 }
 
-.auth-main .password-container .auth-main .btn-ver-password {
+.auth-main .password-container .btn-ver-password {
   position: absolute;
   right: 10px;
   top: 20%;
@@ -161,7 +161,7 @@ body:has(.auth-main) {
   background-position: center;
 }
 
-.auth-main .password-container .auth-main .btn-ocultar-password {
+.auth-main .password-container .btn-ocultar-password {
   position: absolute;
   right: 10px;
   top: 20%;

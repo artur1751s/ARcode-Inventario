@@ -33,6 +33,9 @@ public class ProveedoresController {
 
     @PostMapping
     public Proveedores create(@RequestBody Proveedores proveedores) {
+        if (proveedores.getEstado() == null || proveedores.getEstado().isBlank()) {
+            proveedores.setEstado("ACTIVO");
+        }
         return proveedoresRepository.save(proveedores);
     }
 
