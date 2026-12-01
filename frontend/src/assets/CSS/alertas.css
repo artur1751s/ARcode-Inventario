@@ -1,0 +1,112 @@
+/* Alertas de ARcode (ver JS/alertas.js) */
+dialog.alerta {
+  width: 380px;
+  max-width: 90%;
+  margin: auto;
+  padding: 28px 25px 22px;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+  text-align: center;
+  color: var(--text-light);
+  background-color: var(--bg-light);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+dialog.alerta[open] {
+  animation: aparecerAlerta 0.2s ease;
+}
+
+dialog.alerta::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+@keyframes aparecerAlerta {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+body.dark dialog.alerta {
+  color: var(--text-dark);
+  background-color: var(--bg-dark);
+  border-color: var(--border-dark);
+}
+
+.alerta-icono {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+}
+
+.alerta-exito .alerta-icono {
+  color: #15803d;
+  background-color: #dcfce7;
+}
+
+.alerta-error .alerta-icono {
+  color: #c2362b;
+  background-color: #fee2e2;
+}
+
+.alerta-pregunta .alerta-icono {
+  color: var(--primary);
+  background-color: #dbeafe;
+}
+
+dialog.alerta h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: inherit;
+}
+
+dialog.alerta p {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.alerta-botones {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.alerta-botones button {
+  min-width: 110px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 13px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #ffffff;
+  background-color: var(--primary);
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.alerta-botones button:hover {
+  filter: brightness(1.1);
+}
+
+.alerta-botones .alerta-secundario {
+  color: #1e293b;
+  background-color: var(--secundary);
+}
+
+.alerta-botones .alerta-peligro {
+  color: #1e293b;
+  background-color: #ed6a5e;
+}
