@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import AuthPage from "./pages/AuthPage.jsx";
-import AppLayout from "./layout/AppLayout.jsx";
+import Auth from "./components/Auth.jsx";
+import Main from "./components/Main.jsx";
 
 export default function App() {
   const location = useLocation();
@@ -16,6 +16,6 @@ export default function App() {
   }, [location.pathname]);
 
   return isAuthPage
-    ? <AuthPage key={location.pathname} register={location.pathname === "/register"} />
-    : <AppLayout />;
+    ? <Auth key={location.pathname} register={location.pathname === "/register"} />
+    : <Main />;
 }
