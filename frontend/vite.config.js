@@ -6,9 +6,8 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      "/api": { target: "http://localhost:8080", changeOrigin: true },
-      "/clientes": { target: "http://localhost:8080", changeOrigin: true },
-      "/main": { target: "http://localhost:8080", changeOrigin: true }
+      // Solo la API va al backend; el resto de rutas las resuelve React Router
+      "/api": { target: "http://localhost:8080", changeOrigin: true }
     }
   }
 });
