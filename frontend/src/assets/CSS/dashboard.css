@@ -195,10 +195,21 @@ body.dark #module-dashboard .list li {
   background-color: var(--secundary);
 }
 
-#module-dashboard .badge-pendiente { background-color: #fde68a; }
-#module-dashboard .badge-proceso { background-color: var(--bg-primary); }
-#module-dashboard .badge-entregado { background-color: #bbf7d0; }
-#module-dashboard .badge-cancelado { background-color: #fecaca; }
+#module-dashboard .badge-pendiente {
+  background-color: #fde68a;
+}
+
+#module-dashboard .badge-proceso {
+  background-color: var(--bg-primary);
+}
+
+#module-dashboard .badge-entregado {
+  background-color: #bbf7d0;
+}
+
+#module-dashboard .badge-cancelado {
+  background-color: #fecaca;
+}
 
 #module-dashboard table {
   width: calc(100% - 30px);
