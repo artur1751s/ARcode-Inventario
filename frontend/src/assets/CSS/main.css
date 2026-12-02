@@ -70,6 +70,7 @@ aside {
   left: 0;
   max-width: 260px;
   height: 100vh;
+  height: 100dvh;
   padding: 10px;
   background-color: var(--table-content-bg-light);
   border-right: 2px solid var(--border-light);
@@ -298,6 +299,7 @@ body.dark aside footer #darkMode {
 main {
   margin-left: 260px;
   height: 100vh;
+  height: 100dvh; /* en el celular excluye la barra del navegador */
   box-sizing: border-box;
   overflow-x: hidden;
   overflow-y: auto;
@@ -332,7 +334,6 @@ main .noscript-aviso h2 {
   color: var(--text-muted-light);
 }
 
-/* Sin JavaScript no se aplica la clase .dark, por eso se usa la preferencia del sistema */
 @media (prefers-color-scheme: dark) {
   body:has(.noscript-aviso) {
     background-color: var(--bg-dark);
@@ -492,6 +493,7 @@ body.dark .search input:not(:placeholder-shown) + label {
 }
 
 table {
+  position: relative;
   border-spacing: 0;
   border: 3px solid var(--border-light);
   border-radius: 15px;
