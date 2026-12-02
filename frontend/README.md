@@ -2,7 +2,7 @@
 
 Interfaz de ARcode desarrollada con React + Vite. Mantiene los estilos, imágenes, iconos, textos y tipografía del diseño original.
 
-## Organización del código
+## Componentes principales
 
 ```text
 src/
@@ -10,17 +10,27 @@ src/
 │   ├── CSS/
 │   └── img/
 ├── components/
-│   └── ui/          # Iconos, tablas, modales, búsqueda y acciones
-├── hooks/           # Hooks reutilizables, como useData
-├── layout/          # Estructura general, menú lateral y navegación privada
-├── pages/           # Login, registro, dashboard y módulos del sistema
-├── services/        # Comunicación con la API y alertas
-├── utils/           # Formateadores y funciones auxiliares
-├── App.jsx          # Enrutamiento principal y selección de vistas
-└── main.jsx         # Montaje de React y carga de estilos globales
+│   ├── ui/
+│   │   ├── Actions.jsx
+│   │   ├── Icon.jsx
+│   │   ├── Modal.jsx
+│   │   ├── Search.jsx
+│   │   └── Table.jsx
+│   ├── Auth.jsx
+│   ├── Main.jsx
+│   ├── Dashboard.jsx
+│   ├── Inventario.jsx
+│   ├── Clientes.jsx
+│   ├── Pedidos.jsx
+│   └── Proveedores.jsx
+├── hooks/
+├── services/
+├── utils/
+├── App.jsx
+└── main.jsx
 ```
 
-Cada página tiene su propio archivo y los elementos compartidos se encuentran en `components/ui`. La lógica de consulta de datos se centraliza en `hooks`, mientras que las peticiones al backend permanecen en `services/api.js`.
+Cada módulo del sistema tiene su propio componente. `Main.jsx` contiene el menú lateral, la sesión y el enrutamiento interno. `Auth.jsx` gestiona inicio de sesión y registro. Los elementos reutilizables de interfaz están separados en `components/ui`.
 
 ## Requisitos
 - Node.js 20 o superior
@@ -32,15 +42,13 @@ cd frontend
 npm install
 npm run dev
 ```
-
 Abre http://localhost:5173.
 
-Vite redirige las peticiones `/api`, `/clientes` y `/main` al backend en el puerto 8080. Así se mantiene la sesión HTTP de Spring sin configurar CORS para desarrollo.
+Vite redirige las peticiones `/api`, `/clientes` y `/main` al backend en el puerto 8080.
 
 ## Compilar
 ```bash
 npm run build
 npm run preview
 ```
-
-Configura primero MySQL y ejecuta el backend desde la carpeta `backend` con `./mvnw spring-boot:run` (Windows: `mvnw.cmd spring-boot:run`).
+Configura MySQL y ejecuta el backend desde `backend` con `./mvnw spring-boot:run` (Windows: `mvnw.cmd spring-boot:run`).
