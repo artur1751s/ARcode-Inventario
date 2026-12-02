@@ -9,5 +9,9 @@ import "./assets/CSS/alertas.css";
 import "./assets/CSS/auth.css";
 
 createRoot(document.getElementById("root")).render(
-  <React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode>
+    <React.StrictMode>
+        <BrowserRouter>
+            <App />
+        </BrowserRouter>
+    </React.StrictMode>,
 );

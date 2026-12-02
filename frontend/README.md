@@ -1,33 +1,60 @@
 # Frontend ARcode
 
-Interfaz de ARcode desarrollada con React + Vite. Mantiene los estilos, imágenes, iconos, textos y tipografía del diseño original.
+Interfaz de ARcode desarrollada con React + Vite.
 
 ## Componentes principales
 
-```text
-src/
-├── assets/
-│   ├── CSS/
-│   └── img/
-├── components/
-│   ├── ui/
-│   │   ├── Actions.jsx
-│   │   ├── Icon.jsx
-│   │   ├── Modal.jsx
-│   │   ├── Search.jsx
-│   │   └── Table.jsx
-│   ├── Auth.jsx
-│   ├── Main.jsx
-│   ├── Dashboard.jsx
-│   ├── Inventario.jsx
-│   ├── Clientes.jsx
-│   ├── Pedidos.jsx
-│   └── Proveedores.jsx
-├── hooks/
-├── services/
-├── utils/
-├── App.jsx
-└── main.jsx
+```
+└── 📁frontend
+    └── 📁public
+        └── 📁img
+            ├── Logo ARcode.png
+    └── 📁src
+        └── 📁assets
+            └── 📁CSS
+                ├── alertas.css
+                ├── auth.css
+                ├── dashboard.css
+                ├── main.css
+                ├── modal.css
+            └── 📁img
+                ├── delete.svg
+                ├── edit.svg
+                ├── hide-password.svg
+                ├── Logo ARcode.png
+                ├── see-password.svg
+                ├── select-dark.svg
+                ├── select-light.svg
+                ├── user-disable.svg
+                ├── user-enable.svg
+        └── 📁components
+            └── 📁ui
+                ├── Actions.jsx
+                ├── Icon.jsx
+                ├── Modal.jsx
+                ├── Search.jsx
+                ├── Table.jsx
+            ├── Auth.jsx
+            ├── Clientes.jsx
+            ├── Dashboard.jsx
+            ├── Inventario.jsx
+            ├── Main.jsx
+            ├── Pedidos.jsx
+            ├── Proveedores.jsx
+        └── 📁hooks
+            ├── useData.js
+        └── 📁services
+            ├── alertas.js
+            ├── api.js
+        └── 📁utils
+            ├── formatters.js
+        ├── App.jsx
+        ├── main.jsx
+    ├── index.html
+    ├── package-lock.json
+    ├── package.json
+    ├── README.md
+    └── vite.config.js
 ```
 
 Cada módulo del sistema tiene su propio componente. `Main.jsx` contiene el menú lateral, la sesión y el enrutamiento interno. `Auth.jsx` gestiona inicio de sesión y registro. Los elementos reutilizables de interfaz están separados en `components/ui`.
@@ -35,20 +62,3 @@ Cada módulo del sistema tiene su propio componente. `Main.jsx` contiene el men�
 ## Requisitos
 - Node.js 20 o superior
 - Backend Spring Boot iniciado en http://localhost:8080
-
-## Instalación
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Abre http://localhost:5173.
-
-Vite redirige las peticiones `/api`, `/clientes` y `/main` al backend en el puerto 8080.
-
-## Compilar
-```bash
-npm run build
-npm run preview
-```
-Configura MySQL y ejecuta el backend desde `backend` con `./mvnw spring-boot:run` (Windows: `mvnw.cmd spring-boot:run`).
