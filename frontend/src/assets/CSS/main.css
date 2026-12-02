@@ -648,20 +648,81 @@ td .user-disable {
     width: 100%;
     padding: 0 10px;
     box-sizing: border-box;
-    overflow-x: auto;
   }
 
-  table {
-    min-width: 700px;
+  /* En el celular cada fila es una tarjeta: nombre de la columna a la izquierda y el dato a la derecha */
+  table,
+  table tbody {
+    display: block;
+    width: 100%;
     margin: 0;
-    border-radius: 10px;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
   }
 
-  td,
-  th {
-    padding: 10px;
+  body.dark table {
+    border: none;
+  }
+
+  /* El encabezado se oculta a la vista pero sigue disponible para lectores de pantalla */
+  table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  table tbody tr {
+    display: block;
+    margin-bottom: 12px;
+    border: 2px solid var(--border-light);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  body.dark table tbody tr {
+    border-color: var(--border-dark);
+  }
+
+  table tbody td:nth-child(n) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: none;
+    padding: 8px 12px;
     font-size: 14px;
-    white-space: nowrap;
+    text-align: right;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  table tbody td:last-child {
+    border-bottom: none;
+  }
+
+  table tbody td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 35%;
+    max-width: 40%;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .03em;
+    color: var(--text-muted-light);
+  }
+
+  body.dark table tbody td[data-label]::before {
+    color: var(--text-muted-dark);
+  }
+
+  /* Fila de "Aún no hay registros" */
+  table tbody td:not([data-label]) {
+    justify-content: center;
+    text-align: center;
   }
 }
 

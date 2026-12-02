@@ -1,3 +1,19 @@
+import { Children, cloneElement, Fragment, isValidElement } from "react";
+
+// Agrega a cada celda el nombre de su columna; en el celular se muestra junto al dato
+function conEtiquetas(celdas, encabezados) {
+    const hijos =
+        isValidElement(celdas) && celdas.type === Fragment
+            ? celdas.props.children
+            : celdas;
+
+    return Children.map(hijos, (celda, posicion) =>
+        isValidElement(celda)
+            ? cloneElement(celda, { "data-label": encabezados[posicion] })
+            : celda,
+    );
+}
+
 function Table({
     caption,
     headers,
@@ -19,7 +35,7 @@ function Table({
                 </thead>
                 <tbody>
                     {filtered.map((fila) => (
-                        <tr key={fila.id}>{fila.cells}</tr>
+                        <tr key={fila.id}>{conEtiquetas(fila.cells, headers)}</tr>
                     ))}
                     {!filtered.length && (
                         <tr>
