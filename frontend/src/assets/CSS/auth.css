@@ -14,6 +14,7 @@ body:has(.auth-main) {
   font-family: "Inter", sans-serif;
   background: var(--bg-light);
   color: var(--text-light);
+  overflow-y: auto;
 }
 
 .auth-main {
@@ -76,6 +77,7 @@ body:has(.auth-main) {
   border: 2px solid var(--border-light);
   border-radius: 8px;
   font-size: 15px;
+  box-sizing: border-box;
 }
 
 .auth-main input:focus {
@@ -149,38 +151,43 @@ body:has(.auth-main) {
   width: 100%;
 }
 
-.auth-main .password-container .password-input {
-  width: 100%;
-  box-sizing: border-box;
-  padding-right: 45px;
-}
-
-.auth-main .password-container .btn-ver-password {
+.auth-main .btn-ver-password {
   position: absolute;
-  right: 10px;
+  right: 30px;
   top: 20%;
   border: none;
   background: transparent;
   cursor: pointer;
   padding: 10px;
+  margin-right: 0px;
   background-size: 100%;
   background-image: url(../img/see-password.svg);
   background-repeat: no-repeat;
   background-position: center;
 }
 
-.auth-main .password-container .btn-ocultar-password {
+.auth-main .btn-ocultar-password {
   position: absolute;
-  right: 10px;
+  right: 30px;
   top: 20%;
   border: none;
   background: transparent;
   cursor: pointer;
   padding: 10px;
+  margin-right: 0px;
   background-size: 100%;
   background-image: url(../img/hide-password.svg);
   background-repeat: no-repeat;
   background-position: center;
+}
+
+  .auth-main .btn-ver-password:hover,
+  .auth-main .btn-ocultar-password:hover {
+    transform: unset;
+  }
+
+.auth-main input {
+  max-width: 100%;
 }
 
 @media (max-width: 700px) {
@@ -194,6 +201,11 @@ body:has(.auth-main) {
 
   .auth-main .form-group {
     grid-column: 1;
+  }
+
+  .auth-main .btn-ver-password,
+  .auth-main .btn-ocultar-password {
+    right: 20px;
   }
 
   .auth-main .actions {
