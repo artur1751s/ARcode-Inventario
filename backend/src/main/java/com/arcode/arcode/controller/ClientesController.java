@@ -38,10 +38,10 @@ public class ClientesController {
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginDTO datos, HttpServletRequest request) {
         Optional<Clientes> cliente = clientesRepository.findByCorreo(datos.getCorreo());
-        if (cliente.isEmpty()) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Error en la autenticación");
+        if (cliente.isEmpty()) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("El correo no está registrado");
         Clientes encontrado = cliente.get();
         if (!Contrasenas.coincide(datos.getContrasena(), encontrado.getContrasena()))
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Error en la autenticación");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Contraseña incorrecta");
         if (!"ACTIVO".equals(encontrado.getEstado()))
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("El usuario se encuentra suspendido");
         if (!Contrasenas.estaCifrada(encontrado.getContrasena())) {
@@ -59,8 +59,10 @@ public class ClientesController {
         if (cliente.getCorreo() == null || cliente.getCorreo().isBlank()
                 || cliente.getContrasena() == null || cliente.getContrasena().length() < 8)
             return ResponseEntity.badRequest().body("Revisa el correo y la contraseña (mínimo 8 caracteres)");
-        if (clientesRepository.existsByCorreo(cliente.getCorreo()))
+        if (clientesRepository.findByCorreo(cliente.getCorreo()).isPresent())
             return ResponseEntity.status(HttpStatus.CONFLICT).body("Ese correo ya está registrado");
+        if (cliente.getIdentificacion() != null && !clientesRepository.findAllByIdentificacion(cliente.getIdentificacion()).isEmpty())
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Ya existe un cliente con ese número de documento");
         cliente.setId_cliente(null);
         cliente.setEstado("ACTIVO");
         cliente.setContrasena(Contrasenas.cifrar(cliente.getContrasena()));

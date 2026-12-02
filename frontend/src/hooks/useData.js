@@ -20,7 +20,7 @@ function useData(path) {
                 if (on) setData(Array.isArray(respuesta) ? respuesta : []);
             })
             .catch((error) => {
-                if (on) mostrarAlerta(err(error), "error");
+                if (on) mostrarAlerta(getErrorMessage(error), "error");
             })
             .finally(() => {
                 if (on) setLoading(false);

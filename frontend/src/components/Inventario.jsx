@@ -86,7 +86,7 @@ function Inventory() {
 
             reload();
         } catch (evento) {
-            mostrarAlerta(err(evento), "error");
+            mostrarAlerta(getErrorMessage(evento), "error");
         }
     }
 
@@ -100,7 +100,7 @@ function Inventory() {
             mostrarAlerta("Producto eliminado con éxito");
             reload();
         } catch (evento) {
-            mostrarAlerta(err(evento), "error");
+            mostrarAlerta(getErrorMessage(evento), "error");
         }
     }
 

@@ -68,7 +68,7 @@ function Orders() {
 
             reload();
         } catch (evento) {
-            mostrarAlerta(err(evento), "error");
+            mostrarAlerta(getErrorMessage(evento), "error");
         }
     }
 
@@ -83,7 +83,7 @@ function Orders() {
             mostrarAlerta("Pedido eliminado con éxito");
             reload();
         } catch (evento) {
-            mostrarAlerta(err(evento), "error");
+            mostrarAlerta(getErrorMessage(evento), "error");
         }
     }
 

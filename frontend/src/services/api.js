@@ -1,22 +1,31 @@
 const API = "/api";
 
 export async function request(path, options = {}) {
-    const response = await fetch(`${API}${path}`, {
-        credentials: "include",
-        ...options,
-        headers: {
-            ...(options.body instanceof FormData
-                ? {}
-                : { "Content-Type": "application/json" }),
-            ...options.headers,
-        },
-    });
+    let response;
 
-    if (response.status === 401) {
-        if (
-            !path.includes("/clientes/login") &&
-            !path.includes("/clientes/register")
-        )
+    try {
+        response = await fetch(`${API}${path}`, {
+            credentials: "include",
+            ...options,
+            headers: {
+                ...(options.body instanceof FormData
+                    ? {}
+                    : { "Content-Type": "application/json" }),
+                ...options.headers,
+            },
+        });
+    } catch {
+        // fetch solo falla si no hay conexion o el servidor esta apagado
+        throw new Error(
+            "No se pudo conectar con el servidor. Inténtalo de nuevo en unos segundos.",
+        );
+    }
+
+    // En el login y el registro el 401 trae el motivo (correo o contraseña incorrectos)
+    const esAutenticacion =
+        path.includes("/clientes/login") || path.includes("/clientes/register");
+
+    if (response.status === 401 && !esAutenticacion) {
         window.location.replace("/login");
         throw new Error("Tu sesión ha expirado. Inicia sesión nuevamente.");
     }

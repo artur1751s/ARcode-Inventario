@@ -24,8 +24,32 @@ function Auth({ register = false }) {
         [evento.target.name]: evento.target.value,
     }));
 
+    // Devuelve el mensaje del primer problema que encuentre, o null si todo esta bien
+    function validarLogin() {
+        const correo = form.correo.trim();
+
+        if (!correo) return "Ingresa tu correo electrónico.";
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo))
+            return "El correo electrónico no tiene un formato válido.";
+
+        if (!form.contrasena) return "Ingresa tu contraseña.";
+
+        return null;
+    }
+
     async function submit(evento) {
         evento.preventDefault();
+
+        if (!register) {
+            const problema = validarLogin();
+
+            if (problema) {
+                await mostrarAlerta(problema, "error");
+                return;
+            }
+        }
+
         setBusy(true);
         try {
             if (register) {
@@ -39,7 +63,7 @@ function Auth({ register = false }) {
                 nav("/login");
             } else {
                 const r = await api.post("/clientes/login", {
-                    correo: form.correo,
+                    correo: form.correo.trim(),
                     contrasena: form.contrasena,
                 });
 
@@ -48,7 +72,7 @@ function Auth({ register = false }) {
                 nav("/dashboard");
             }
         } catch (evento) {
-            await mostrarAlerta(err(evento), "error");
+            await mostrarAlerta(getErrorMessage(evento), "error");
         } finally {
             setBusy(false);
         }
@@ -71,6 +95,7 @@ function Auth({ register = false }) {
                     id={register ? "form-cliente" : "form-login"}
                     className={register ? "form-grid" : ""}
                     onSubmit={submit}
+                    noValidate={!register}
                 >
                     {register && (
                         <div className="form-group full">
