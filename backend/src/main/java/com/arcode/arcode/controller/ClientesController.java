@@ -38,10 +38,10 @@ public class ClientesController {
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginDTO datos, HttpServletRequest request) {
         Optional<Clientes> cliente = clientesRepository.findByCorreo(datos.getCorreo());
-        if (cliente.isEmpty()) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Error en la autenticación");
+        if (cliente.isEmpty()) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("El correo no está registrado");
         Clientes encontrado = cliente.get();
         if (!Contrasenas.coincide(datos.getContrasena(), encontrado.getContrasena()))
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Error en la autenticación");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Contraseña incorrecta");
         if (!"ACTIVO".equals(encontrado.getEstado()))
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("El usuario se encuentra suspendido");
         if (!Contrasenas.estaCifrada(encontrado.getContrasena())) {

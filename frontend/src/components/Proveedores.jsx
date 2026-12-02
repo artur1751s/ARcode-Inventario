@@ -65,7 +65,7 @@ function Suppliers() {
 
             reload();
         } catch (evento) {
-            mostrarAlerta(err(evento), "error");
+            mostrarAlerta(getErrorMessage(evento), "error");
         }
     }
 
@@ -85,7 +85,7 @@ function Suppliers() {
 
             reload();
         } catch (evento) {
-            mostrarAlerta(err(evento), "error");
+            mostrarAlerta(getErrorMessage(evento), "error");
         }
     }
 
@@ -99,7 +99,7 @@ function Suppliers() {
             mostrarAlerta("Proveedor eliminado con éxito");
             reload();
         } catch (evento) {
-            mostrarAlerta(err(evento), "error");
+            mostrarAlerta(getErrorMessage(evento), "error");
         }
     }
 

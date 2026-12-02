@@ -127,7 +127,7 @@ function Dashboard() {
             await mostrarAlerta("Pedido cancelado correctamente");
             orders.reload();
         } catch (evento) {
-            mostrarAlerta(err(evento), "error");
+            mostrarAlerta(getErrorMessage(evento), "error");
         }
     }
 

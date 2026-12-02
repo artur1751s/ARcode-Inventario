@@ -36,7 +36,7 @@ function Clients() {
 
             reload();
         } catch (evento) {
-            mostrarAlerta(err(evento), "error");
+            mostrarAlerta(getErrorMessage(evento), "error");
         }
     }
 
@@ -52,7 +52,7 @@ function Clients() {
 
             reload();
         } catch (evento) {
-            mostrarAlerta(err(evento), "error");
+            mostrarAlerta(getErrorMessage(evento), "error");
         }
     }
     
