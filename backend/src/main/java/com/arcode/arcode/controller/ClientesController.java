@@ -59,8 +59,10 @@ public class ClientesController {
         if (cliente.getCorreo() == null || cliente.getCorreo().isBlank()
                 || cliente.getContrasena() == null || cliente.getContrasena().length() < 8)
             return ResponseEntity.badRequest().body("Revisa el correo y la contraseña (mínimo 8 caracteres)");
-        if (clientesRepository.existsByCorreo(cliente.getCorreo()))
+        if (clientesRepository.findByCorreo(cliente.getCorreo()).isPresent())
             return ResponseEntity.status(HttpStatus.CONFLICT).body("Ese correo ya está registrado");
+        if (cliente.getIdentificacion() != null && !clientesRepository.findAllByIdentificacion(cliente.getIdentificacion()).isEmpty())
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Ya existe un cliente con ese número de documento");
         cliente.setId_cliente(null);
         cliente.setEstado("ACTIVO");
         cliente.setContrasena(Contrasenas.cifrar(cliente.getContrasena()));
