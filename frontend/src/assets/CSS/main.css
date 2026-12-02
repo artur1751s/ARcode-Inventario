@@ -554,6 +554,81 @@ body.dark td {
   border-bottom: 2px solid var(--border-dark);
 }
 
+/* Paginacion de las tablas */
+.paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 15px 8px;
+}
+
+.paginacion-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  color: var(--text-light);
+  background-color: var(--table-content-bg-light);
+  border: 2px solid var(--border-light);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background-color .2s;
+}
+
+.paginacion-btn:hover:not(:disabled),
+.paginacion-btn:focus-visible {
+  color: var(--primary);
+  border-color: var(--primary);
+  background-color: var(--bg-primary);
+}
+
+.paginacion-btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.paginacion-info {
+  min-width: 150px;
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-light);
+}
+
+.paginacion-info small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted-light);
+}
+
+body.dark .paginacion-btn {
+  color: var(--text-dark);
+  background-color: var(--table-content-bg-dark);
+  border-color: var(--border-dark);
+}
+
+body.dark .paginacion-btn:hover:not(:disabled),
+body.dark .paginacion-btn:focus-visible {
+  color: var(--text-dark-alternative);
+  border-color: var(--primary);
+  background-color: var(--table-title-bg-dark);
+}
+
+body.dark .paginacion-info {
+  color: var(--text-dark);
+}
+
+body.dark .paginacion-info small {
+  color: var(--text-muted-dark);
+}
+
 .state-enable {
   color: #5eed6a;
 }
@@ -717,6 +792,17 @@ td .user-disable {
 
   body.dark table tbody td[data-label]::before {
     color: var(--text-muted-dark);
+  }
+
+  .paginacion {
+    margin: 4px 0 8px;
+    gap: 6px;
+  }
+
+  .paginacion-info {
+    flex: 1 0 100%;
+    order: -1;
+    margin-bottom: 4px;
   }
 
   /* Fila de "Aún no hay registros" */

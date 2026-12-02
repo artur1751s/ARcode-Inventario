@@ -74,6 +74,21 @@ export default function Icon({ name, size = 24 }) {
                 <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
             </>
         ),
+
+        chevronLeft: <path d="M15 6l-6 6l6 6" />,
+        chevronRight: <path d="M9 6l6 6l-6 6" />,
+        chevronsLeft: (
+            <>
+                <path d="M11 7l-5 5l5 5" />
+                <path d="M17 7l-5 5l5 5" />
+            </>
+        ),
+        chevronsRight: (
+            <>
+                <path d="M7 7l5 5l-5 5" />
+                <path d="M13 7l5 5l-5 5" />
+            </>
+        ),
     };
     return (
         <svg
