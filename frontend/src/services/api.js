@@ -1,4 +1,6 @@
-const API = "/api";
+// Por defecto se usa el proxy de Vite ("/api"). Para llamar directo al backend
+// (y que se aplique CORS) define VITE_API_URL=http://localhost:8080/api en frontend/.env.development
+const API = import.meta.env.VITE_API_URL || "/api";
 
 export async function request(path, options = {}) {
     let response;

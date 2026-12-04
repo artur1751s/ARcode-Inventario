@@ -20,6 +20,11 @@ public class AuthInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        // La peticion previa de CORS (preflight) no lleva cookies; la resuelve la configuracion CORS
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod()) && request.getHeader("Access-Control-Request-Method") != null) {
+            return true;
+        }
+
         HttpSession sesion = request.getSession(false);
 
         if (sesion != null && sesion.getAttribute(USUARIO_SESION) instanceof Long id) {

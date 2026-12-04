@@ -7,7 +7,7 @@ import {
     useLocation,
     useNavigate,
 } from "react-router-dom";
-import { api } from "../services/api.js";
+import { useAuth } from "../hooks/useAuth.js";
 import logo from "../assets/img/Logo ARcode.png";
 import Icon from "./ui/Icon.jsx";
 import Dashboard from "./Dashboard.jsx";
@@ -21,7 +21,7 @@ export default function Main() {
     const loc = useLocation();
     const [collapsed, setCollapsed] = useState(false);
     const [dark, setDark] = useState(localStorage.getItem("darkMode") === "on");
-    const [user, setUser] = useState(null);
+    const { user, cargarUsuario, cerrarSesion } = useAuth();
 
     useEffect(() => {
         document.body.classList.toggle("dark", dark);
@@ -29,16 +29,16 @@ export default function Main() {
     }, [dark]);
 
     useEffect(() => {
-        api.get("/clientes/me")
-            .then(setUser)
-            .catch(() => nav("/login", { replace: true }));
-    }, [nav]);
+        // Tras iniciar sesion el usuario ya esta en el contexto; al recargar se consulta de nuevo
+        if (!user) {
+            cargarUsuario().catch(() => nav("/login", { replace: true }));
+        }
+    }, [user, cargarUsuario, nav]);
 
     async function logout() {
-        try {
-            await api.post("/clientes/logout", {});
-        } catch {}
+        // Se navega primero para que Main no vuelva a pedir el usuario al limpiarse el contexto
         nav("/login", { replace: true });
+        await cerrarSesion();
     }
 
     const links = [
