@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api.js";
 import { mostrarAlerta } from "../services/alertas.js";
+import { consumirAvisoExpiracion } from "../services/sesion.js";
 import logo from "../assets/img/Logo ARcode.png";
 import { getErrorMessage } from "../utils/formatters.js";
 
@@ -18,6 +19,16 @@ function Auth({ register = false }) {
         }),
         [busy, setBusy] = useState(false)
     ;
+
+    // Si el usuario llega aqui porque su sesion expiro, se le explica el motivo
+    useEffect(() => {
+        if (!register && consumirAvisoExpiracion()) {
+            mostrarAlerta(
+                "Tu sesión se cerró por inactividad. Inicia sesión de nuevo para continuar.",
+                "aviso",
+            );
+        }
+    }, [register]);
 
     const change = (evento) => setForm((valoresAnteriores) => ({
         ...valoresAnteriores,

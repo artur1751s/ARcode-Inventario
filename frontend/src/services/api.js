@@ -1,3 +1,5 @@
+import { registrarExpiracion } from "./sesion.js";
+
 const API = "/api";
 
 export async function request(path, options = {}) {
@@ -26,6 +28,7 @@ export async function request(path, options = {}) {
         path.includes("/clientes/login") || path.includes("/clientes/register");
 
     if (response.status === 401 && !esAutenticacion) {
+        registrarExpiracion();
         window.location.replace("/login");
         throw new Error("Tu sesión ha expirado. Inicia sesión nuevamente.");
     }

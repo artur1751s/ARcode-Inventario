@@ -1,0 +1,37 @@
+const ACTIVA = "arcode.sesionActiva";
+const EXPIRADA = "arcode.sesionExpirada";
+
+function guardar(clave, valor) {
+    try {
+        if (valor === null) sessionStorage.removeItem(clave);
+        else sessionStorage.setItem(clave, valor);
+    } catch {}
+}
+
+function leer(clave) {
+    try {
+        return sessionStorage.getItem(clave);
+    } catch {
+        return null;
+    }
+}
+
+export const marcarSesionActiva = () => guardar(ACTIVA, "1");
+
+// Al cerrar sesion a proposito no debe aparecer ningun aviso
+export const olvidarSesion = () => guardar(ACTIVA, null);
+
+// El servidor respondio 401 con la sesion abierta: dejar el aviso para el login
+export function registrarExpiracion() {
+    if (leer(ACTIVA)) {
+        olvidarSesion();
+        guardar(EXPIRADA, "1");
+    }
+}
+
+// Devuelve true una sola vez despues de una expiracion
+export function consumirAvisoExpiracion() {
+    const expiro = leer(EXPIRADA) === "1";
+    guardar(EXPIRADA, null);
+    return expiro;
+}

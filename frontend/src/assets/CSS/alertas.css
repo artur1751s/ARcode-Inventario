@@ -60,6 +60,11 @@ body.dark dialog.alerta {
   background-color: #fee2e2;
 }
 
+.alerta-aviso .alerta-icono {
+  color: #b45309;
+  background-color: #fef3c7;
+}
+
 .alerta-pregunta .alerta-icono {
   color: var(--primary);
   background-color: #dbeafe;

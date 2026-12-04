@@ -8,6 +8,7 @@ import {
     useNavigate,
 } from "react-router-dom";
 import { api } from "../services/api.js";
+import { marcarSesionActiva, olvidarSesion } from "../services/sesion.js";
 import logo from "../assets/img/Logo ARcode.png";
 import Icon from "./ui/Icon.jsx";
 import Dashboard from "./Dashboard.jsx";
@@ -30,7 +31,10 @@ export default function Main() {
 
     useEffect(() => {
         api.get("/clientes/me")
-            .then(setUser)
+            .then((datos) => {
+                marcarSesionActiva();
+                setUser(datos);
+            })
             .catch(() => nav("/login", { replace: true }));
     }, [nav]);
 
@@ -38,6 +42,7 @@ export default function Main() {
         try {
             await api.post("/clientes/logout", {});
         } catch {}
+        olvidarSesion();
         nav("/login", { replace: true });
     }
 
