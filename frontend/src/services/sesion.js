@@ -35,3 +35,6 @@ export function consumirAvisoExpiracion() {
     guardar(EXPIRADA, null);
     return expiro;
 }
+
+export const hayAvisoExpiracion = () => leer(EXPIRADA) === "1";
+export const limpiarAvisoExpiracion = () => guardar(EXPIRADA, null);

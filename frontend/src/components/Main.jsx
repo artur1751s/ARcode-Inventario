@@ -8,7 +8,7 @@ import {
     useNavigate,
 } from "react-router-dom";
 import { api } from "../services/api.js";
-import { marcarSesionActiva, olvidarSesion } from "../services/sesion.js";
+import { hayAvisoExpiracion, marcarSesionActiva, olvidarSesion } from "../services/sesion.js";
 import logo from "../assets/img/Logo ARcode.png";
 import Icon from "./ui/Icon.jsx";
 import Dashboard from "./Dashboard.jsx";
@@ -35,7 +35,10 @@ export default function Main() {
                 marcarSesionActiva();
                 setUser(datos);
             })
-            .catch(() => nav("/login", { replace: true }));
+            .catch(() => {
+                // Si la sesion expiro, api.js ya redirige al login; navegar aqui competiria con esa recarga
+                if (!hayAvisoExpiracion()) nav("/login", { replace: true });
+            });
     }, [nav]);
 
     async function logout() {
