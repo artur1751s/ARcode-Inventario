@@ -1,10 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api.js";
 import { useAuth } from "../hooks/useAuth.js";
 import { mostrarAlerta } from "../services/alertas.js";
+import { hayAvisoExpiracion, limpiarAvisoExpiracion } from "../services/sesion.js";
 import logo from "../assets/img/Logo ARcode.png";
 import { getErrorMessage } from "../utils/formatters.js";
+
+// Evita abrir el aviso dos veces (StrictMode ejecuta los efectos doble en desarrollo)
+let avisoAbierto = false;
 
 function Auth({ register = false }) {
     const nav = useNavigate(),
@@ -20,6 +24,20 @@ function Auth({ register = false }) {
         }),
         [busy, setBusy] = useState(false)
     ;
+
+    // Si el usuario llega aqui porque su sesion expiro, se le explica el motivo
+    // El aviso se queda en pantalla hasta que el usuario lo acepta; solo entonces se olvida
+    useEffect(() => {
+        if (register || avisoAbierto || !hayAvisoExpiracion()) return;
+        avisoAbierto = true;
+        mostrarAlerta(
+            "Tu sesión se cerró por inactividad. Inicia sesión de nuevo para continuar.",
+            "aviso",
+        ).then(() => {
+            limpiarAvisoExpiracion();
+            avisoAbierto = false;
+        });
+    }, [register]);
 
     const change = (evento) => setForm((valoresAnteriores) => ({
         ...valoresAnteriores,

@@ -1,3 +1,5 @@
+import { registrarExpiracion } from "./sesion.js";
+
 // Por defecto se usa el proxy de Vite ("/api"). Para llamar directo al backend
 // (y que se aplique CORS) define VITE_API_URL=http://localhost:8080/api en frontend/.env.development
 const API = import.meta.env.VITE_API_URL || "/api";
@@ -28,6 +30,7 @@ export async function request(path, options = {}) {
         path.includes("/clientes/login") || path.includes("/clientes/register");
 
     if (response.status === 401 && !esAutenticacion) {
+        registrarExpiracion();
         window.location.replace("/login");
         throw new Error("Tu sesión ha expirado. Inicia sesión nuevamente.");
     }

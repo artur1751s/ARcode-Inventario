@@ -1,5 +1,6 @@
 import { createContext, useCallback, useMemo, useState } from "react";
 import { api } from "../services/api.js";
+import { marcarSesionActiva, olvidarSesion } from "../services/sesion.js";
 
 export const AuthContext = createContext(null);
 
@@ -10,6 +11,7 @@ export function AuthProvider({ children }) {
 
     const cargarUsuario = useCallback(async () => {
         const datos = await api.get("/clientes/me");
+        marcarSesionActiva();
         setUser(datos);
         return datos;
     }, []);
@@ -26,6 +28,7 @@ export function AuthProvider({ children }) {
         } catch {
             // Aunque falle la peticion, en pantalla se limpia la sesion
         }
+        olvidarSesion();
         setUser(null);
     }, []);
 
