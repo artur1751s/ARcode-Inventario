@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api.js";
+import { useAuth } from "../hooks/useAuth.js";
 import { mostrarAlerta } from "../services/alertas.js";
 import logo from "../assets/img/Logo ARcode.png";
 import { getErrorMessage } from "../utils/formatters.js";
 
 function Auth({ register = false }) {
     const nav = useNavigate(),
+        { iniciarSesion } = useAuth(),
         [show, setShow] = useState(false),
         [form, setForm] = useState({
             nombre: "",
@@ -62,10 +64,10 @@ function Auth({ register = false }) {
 
                 nav("/login");
             } else {
-                const r = await api.post("/clientes/login", {
-                    correo: form.correo.trim(),
-                    contrasena: form.contrasena,
-                });
+                const r = await iniciarSesion(
+                    form.correo.trim(),
+                    form.contrasena,
+                );
 
                 await mostrarAlerta(r || "Autenticación satisfactoria");
 
