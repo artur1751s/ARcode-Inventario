@@ -8,6 +8,7 @@ import {
     useNavigate,
 } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
+import { hayAvisoExpiracion } from "../services/sesion.js";
 import logo from "../assets/img/Logo ARcode.png";
 import Icon from "./ui/Icon.jsx";
 import Dashboard from "./Dashboard.jsx";
@@ -31,7 +32,10 @@ export default function Main() {
     useEffect(() => {
         // Tras iniciar sesion el usuario ya esta en el contexto; al recargar se consulta de nuevo
         if (!user) {
-            cargarUsuario().catch(() => nav("/login", { replace: true }));
+            cargarUsuario().catch(() => {
+                // Si la sesion expiro, api.js ya redirige al login; navegar aqui competiria con esa recarga
+                if (!hayAvisoExpiracion()) nav("/login", { replace: true });
+            });
         }
     }, [user, cargarUsuario, nav]);
 

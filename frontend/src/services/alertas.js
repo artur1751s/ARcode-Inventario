@@ -2,12 +2,14 @@ const iconos = {
     exito: '<path d="M5 12l5 5l10 -10"/>',
     error: '<path d="M18 6l-12 12"/><path d="M6 6l12 12"/>',
     pregunta: '<path d="M12 8v5"/><path d="M12 17h.01"/>',
+    aviso: '<path d="M12 7v5l3 3"/><circle cx="12" cy="12" r="9"/>',
 };
 
 const titulos = {
     exito: "¡Listo!",
     error: "Algo salió mal",
     pregunta: "Confirmar acción",
+    aviso: "Sesión cerrada",
 };
 
 function abrirDialogo(mensaje, tipo, botones) {
