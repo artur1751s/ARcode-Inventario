@@ -13,6 +13,7 @@ import logo from "../assets/img/Logo ARcode.png";
 import Icon from "./ui/Icon.jsx";
 import Dashboard from "./Dashboard.jsx";
 import Inventario from "./Inventario.jsx";
+import Bodegas from "./Bodegas.jsx";
 import Clientes from "./Clientes.jsx";
 import Pedidos from "./Pedidos.jsx";
 import Proveedores from "./Proveedores.jsx";
@@ -48,6 +49,7 @@ export default function Main() {
     const links = [
         ["/dashboard", "home", "Dashboard"],
         ["/inventario", "package", "Inventario"],
+        ["/bodegas", "warehouse", "Bodegas"],
         ["/pedidos", "truck", "Pedidos"],
         ["/clientes", "users", "Clientes"],
         ["/proveedores", "group", "Proveedores"],
@@ -132,6 +134,7 @@ export default function Main() {
                 <Routes>
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/inventario" element={<Inventario />} />
+                    <Route path="/bodegas" element={<Bodegas />} />
                     <Route path="/pedidos" element={<Pedidos />} />
                     <Route path="/clientes" element={<Clientes />} />
                     <Route path="/proveedores" element={<Proveedores />} />

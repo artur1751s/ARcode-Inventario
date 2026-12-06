@@ -21,6 +21,14 @@ export default function Icon({ name, size = 24 }) {
             </>
         ),
 
+        warehouse: (
+            <>
+                <path d="M3 21V9l9-5l9 5v12" />
+                <path d="M7 21v-8h10v8" />
+                <path d="M7 17h10" />
+            </>
+        ),
+
         truck: (
             <>
                 <circle cx="7" cy="17" r="2" />
