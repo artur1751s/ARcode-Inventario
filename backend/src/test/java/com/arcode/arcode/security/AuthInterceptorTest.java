@@ -72,10 +72,12 @@ class AuthInterceptorTest {
     void unUsuarioSuspendidoPierdeLaSesion() throws Exception {
         when(clientesRepository.findById(1L)).thenReturn(Optional.of(cliente("SUSPENDIDO")));
         MockHttpServletRequest request = peticion("GET", "/api/pedidos", 1L);
+        // Se guarda la sesion antes: una vez invalidada, request.getSession(false) devuelve null
+        MockHttpSession sesion = (MockHttpSession) request.getSession(false);
 
         assertFalse(interceptor.preHandle(request, response, new Object()));
         assertEquals(401, response.getStatus());
-        assertTrue(((MockHttpSession) request.getSession(false)).isInvalid());
+        assertTrue(sesion.isInvalid());
     }
 
     @Test
