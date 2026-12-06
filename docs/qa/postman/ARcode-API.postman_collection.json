@@ -313,8 +313,85 @@
       ]
     },
     {
-      "name": "2. Bodegas (consulta)",
+      "name": "2. Bodegas (CRUD)",
       "item": [
+        {
+          "name": "Crear bodega",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Crea la bodega\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Devuelve id\", () => pm.expect(b.id_bodega).to.be.a(\"number\"));",
+                  "pm.collectionVariables.set(\"bodegaId\", b.id_bodega);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/bodegas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bodegas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Bodega QA\",\n  \"ubicacion\": \"Bogotá\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear bodega sin nombre",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 400 Bad Request\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/bodegas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bodegas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"\",\n  \"ubicacion\": \"Bogotá\"\n}"
+            }
+          }
+        },
         {
           "name": "Consultar bodegas",
           "event": [
@@ -324,9 +401,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
-                  "const b = pm.response.json();",
-                  "pm.test(\"Es una lista\", () => pm.expect(b).to.be.an(\"array\"));",
-                  "if (b.length) pm.collectionVariables.set(\"bodegaId\", b[0].id_bodega);"
+                  "pm.test(\"Incluye la creada\", () => pm.expect(pm.response.json().some(b => b.id_bodega == pm.collectionVariables.get(\"bodegaId\"))).to.be.true);"
                 ]
               }
             }
@@ -343,6 +418,113 @@
                 "api",
                 "bodegas"
               ]
+            }
+          }
+        },
+        {
+          "name": "Consultar bodega por id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Es la bodega pedida\", () => pm.expect(pm.response.json().nombre).to.eql(\"Bodega QA\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bodegas/{{bodegaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bodegas",
+                "{{bodegaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar bodega",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Cambió la ubicación\", () => pm.expect(pm.response.json().ubicacion).to.eql(\"Medellín\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/bodegas/{{bodegaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bodegas",
+                "{{bodegaId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Bodega QA editada\",\n  \"ubicacion\": \"Medellín\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar bodega inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 404 Not Found\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/bodegas/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bodegas",
+                "999999"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"X\",\n  \"ubicacion\": \"Y\"\n}"
             }
           }
         }
@@ -491,6 +673,35 @@
           }
         },
         {
+          "name": "Eliminar bodega con productos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 409: no se elimina una bodega con productos\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bodegas/{{bodegaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bodegas",
+                "{{bodegaId}}"
+              ]
+            }
+          }
+        },
+        {
           "name": "Eliminar",
           "event": [
             {
@@ -544,6 +755,69 @@
                 "api",
                 "productos",
                 "{{productoId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3b. Bodegas (eliminar)",
+      "item": [
+        {
+          "name": "Eliminar bodega sin productos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 204 No Content\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bodegas/{{bodegaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bodegas",
+                "{{bodegaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consultar bodega eliminada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ya no existe\", () => pm.expect(pm.response.text()).to.be.oneOf([\"\", \"null\"]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bodegas/{{bodegaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bodegas",
+                "{{bodegaId}}"
               ]
             }
           }
@@ -1142,10 +1416,6 @@
     {
       "key": "baseUrl",
       "value": "http://localhost:8080"
-    },
-    {
-      "key": "bodegaId",
-      "value": "1"
     }
   ]
 }

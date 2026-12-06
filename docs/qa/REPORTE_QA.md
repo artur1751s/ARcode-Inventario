@@ -12,7 +12,7 @@ Versión evaluada: **v1.0.0** · Autor: Arturo (artur1751s) · Programa: ADSO, S
 | Unitarias del frontend | Cliente HTTP, sesión, alertas, `useData`, `AuthContext` | Vitest + Testing Library |
 | Unitarias del backend | Controladores, interceptor de autenticación, cifrado de contraseñas | JUnit 5 + Mockito |
 | Contexto de Spring | La aplicación arranca con su configuración | `@SpringBootTest` (H2 en memoria) |
-| API REST (caja negra) | Endpoints reales con MySQL, sesión por cookie y CRUD | Postman (32 peticiones, 55 verificaciones) |
+| API REST (caja negra) | Endpoints reales con MySQL, sesión por cookie y CRUD | Postman (40 peticiones, 66 verificaciones) |
 | Despliegue | Construcción y ejecución con contenedores | Docker Compose |
 
 Entorno: Java 26, Spring Boot 4.1, MySQL 8.4, Node 22, React 19.
@@ -59,22 +59,27 @@ Entorno: Java 26, Spring Boot 4.1, MySQL 8.4, Node 22, React 19.
 | BE-15 | Interceptor: usuario suspendido o eliminado pierde la sesión | 401 | ☐ |
 | BE-16 | Interceptor: petición previa CORS (OPTIONS) pasa | Permitida | ☐ |
 | BE-17 | El contexto de Spring arranca con el perfil `test` | Sin errores | ☐ |
+| BE-18 | Bodegas: crear (recorta espacios), consultar y actualizar | Operaciones correctas | ☐ |
+| BE-19 | Bodegas: crear o actualizar sin nombre o ubicación | 400 | ☐ |
+| BE-20 | Bodegas: actualizar inexistente | 404 | ☐ |
+| BE-21 | Bodegas: eliminar sin productos / con productos asignados | 204 / 409 | ☐ |
 
 ### 2.3 API REST con Postman — ☐ COMPLETAR con el resultado del Collection Runner
 
-Colección: `docs/qa/postman/ARcode-API.postman_collection.json` (32 peticiones, 55 verificaciones).
+Colección: `docs/qa/postman/ARcode-API.postman_collection.json` (40 peticiones, 66 verificaciones).
 
 | Carpeta | Casos | Resultado |
 |---|---|---|
 | 1. Autenticación | Registro (201/400/409), login (200/401), acceso sin sesión (401), `me` | ☐ |
-| 2. Bodegas | Consulta (200) | ☐ |
-| 3. Productos | Crear, consultar, consultar por id, actualizar, eliminar | ☐ |
+| 2. Bodegas | Crear (200/400), consultar, consultar por id, actualizar (200/404) | ☐ |
+| 3. Productos | Crear, consultar, consultar por id, actualizar, eliminar; la bodega con productos no se elimina (409) | ☐ |
+| 3b. Bodegas (eliminar) | Eliminar bodega sin productos (204) y comprobar que ya no existe | ☐ |
 | 4. Proveedores | Crear, consultar, consultar por id, actualizar, eliminar | ☐ |
 | 5. Pedidos | Crear, consultar, consultar por id, actualizar, eliminar | ☐ |
 | 6. Clientes | Consultar sin exponer contraseñas, actualizar, no suspender la propia cuenta | ☐ |
 | 7. Cierre de sesión | Logout (204), acceso posterior (401) | ☐ |
 
-Verificado: la colección se ejecutó con Newman contra un servidor simulado (32/32 peticiones y 55/55 verificaciones).
+Verificado: la colección se ejecutó con Newman contra un servidor simulado (40/40 peticiones y 66/66 verificaciones).
 **Falta ejecutarla contra tu backend con MySQL** y adjuntar la captura del Runner.
 
 ## 3. Cobertura
