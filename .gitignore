@@ -38,3 +38,12 @@ frontend/dist/
 frontend/.env
 frontend/.env.*
 !frontend/.env.example
+# Solo contienen la URL publica de la API, sin secretos
+!frontend/.env.development
+!frontend/.env.production
+
+# Pruebas
+frontend/coverage/
+
+# Docker
+/.env
