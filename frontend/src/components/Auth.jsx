@@ -104,13 +104,6 @@ function Auth({ register = false }) {
                 <img src={logo} alt="logo-ARcode" />
                 <h1>Arcode</h1>
                 <h2>{register ? "Crear Cuenta" : "Iniciar Sesion"}</h2>
-                {!register && (
-                    <>
-                        <p>Usuario y contraseña demo: </p>
-                        <p>admin@gmail.com</p>
-                        <p>admin123</p>
-                    </>
-                )}
                 <form
                     id={register ? "form-cliente" : "form-login"}
                     className={register ? "form-grid" : ""}
